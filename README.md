@@ -47,6 +47,7 @@ Dự án được chia thành 4 Project riêng biệt trong cùng một Solution
 
 ## 📁 Cấu trúc Thư mục (Solution)
 QuanLyCuaHangDoGo.sln (Tệp Solution)
+```
 │
 ├── 📦 QLCHDoGo.DTO (Project Class Library - Lớp Đối tượng truyền dữ liệu)
 ├── 📦 QLCHDoGo.DAL (Project Class Library - Lớp Truy cập dữ liệu)
@@ -56,8 +57,7 @@ QuanLyCuaHangDoGo.sln (Tệp Solution)
     ├── TienIch/ (Thư mục chứa các lớp hỗ trợ - Utilities)
     ├── Program.cs (Tệp khởi động ứng dụng)
     └── App.config (Chứa chuỗi kết nối CSDL - Connection String)
-
----
+```
 
 ## ⚙️ Luồng hoạt động chi tiết
 
