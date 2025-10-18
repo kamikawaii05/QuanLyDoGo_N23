@@ -46,15 +46,54 @@ Dự án được chia thành 4 Project riêng biệt trong cùng một Solution
 ---
 
 ## 📁 Cấu trúc Thư mục (Solution)
-QuanLyCuaHangDoGo.sln (Tệp Solution)
 ```
+QuanLyCuaHangDoGo.sln (Tệp Solution)
 │
 ├── 📦 QLCHDoGo.DTO (Project Class Library - Lớp Đối tượng truyền dữ liệu)
+│   ├── NguoiDung.cs (User)
+│   ├── SanPham.cs (Product)
+│   ├── KhachHang.cs (Customer)
+│   ├── DonHang.cs (Order)
+│   ├── ChiTietDonHang.cs (Order Detail)
+│   └── BaoCaoDoanhThu.cs (DTO đặc biệt cho báo cáo)
+│
 ├── 📦 QLCHDoGo.DAL (Project Class Library - Lớp Truy cập dữ liệu)
+│   ├── DBConnection.cs (Class quản lý kết nối CSDL)
+│   ├── NguoiDungRepository.cs (Truy vấn liên quan đến Người dùng/Tài khoản)
+│   ├── SanPhamRepository.cs (Truy vấn liên quan đến Sản phẩm)
+│   ├── KhachHangRepository.cs (Truy vấn liên quan đến Khách hàng)
+│   └── DonHangRepository.cs (Truy vấn liên quan đến Đơn hàng & Chi tiết ĐH)
+│
 ├── 📦 QLCHDoGo.BLL (Project Class Library - Lớp Nghiệp vụ)
+│   ├── TaiKhoanService.cs (Xử lý logic Đăng nhập, Tạo tài khoản, Khóa...)
+│   ├── SanPhamService.cs (Xử lý logic Thêm/Sửa/Xóa sản phẩm, ẩn giá gốc...)
+│   ├── KhachHangService.cs (Xử lý logic tìm kiếm, tạo khách hàng tự động)
+│   ├── GiaoDichService.cs (Xử lý logic thanh toán, tạo đơn hàng)
+│   └── BaoCaoService.cs (Xử lý logic tính toán báo cáo, lợi nhuận)
+│
 └── 📦 QLCHDoGo.UI (Project Windows Forms App - Lớp Giao diện)
     ├── Forms/ (Thư mục chứa các Form)
+    │   ├── frmDangNhap.cs (Form Đăng nhập)
+    │   ├── frmMain.cs (Form chính của ứng dụng)
+    │   ├── frmDoiMatKhauLanDau.cs (Form cho nhân viên mới đổi MK)
+    │   ├── frmThongTinCaNhan.cs (Form xem/cập nhật thông tin cá nhân)
+    │   ├── Admin/ (Thư mục con cho các form của Admin)
+    │   │   ├── frmQuanLyNhanVien.cs (Xem danh sách, khóa/mở nhân viên)
+    │   │   ├── frmChiTietNhanVien.cs (Form thêm/cập nhật nhân viên)
+    │   │   └── frmQuanLySanPham.cs (Form CRUD sản phẩm của Admin)
+    │   ├── NhanVien/ (Thư mục con cho các form của Nhân viên)
+    │   │   ├── frmBanHang.cs (Form POS - Giao dịch/Thanh toán chính)
+    │   │   ├── frmXemSanPham.cs (Form chỉ xem sản phẩm, không có giá gốc)
+    │   │   └── frmLichSuKhachHang.cs (Form xem lịch sử mua hàng của khách)
+    │   └── Chung/ (Thư mục con cho các form dùng chung)
+    │       └── frmBaoCao.cs (Form xem báo cáo doanh thu)
+    │
     ├── TienIch/ (Thư mục chứa các lớp hỗ trợ - Utilities)
+    │   ├── GuiEmail.cs (Lớp gửi email thông báo tài khoản mới)
+    │   ├── MaHoaMatKhau.cs (Lớp băm (hash) và xác thực mật khẩu)
+    │   ├── XuatHoaDonPDF.cs (Lớp tạo file PDF hóa đơn)
+    │   └── PhienDangNhap.cs (Lớp static lưu thông tin người dùng đang đăng nhập)
+    │
     ├── Program.cs (Tệp khởi động ứng dụng)
     └── App.config (Chứa chuỗi kết nối CSDL - Connection String)
 ```
