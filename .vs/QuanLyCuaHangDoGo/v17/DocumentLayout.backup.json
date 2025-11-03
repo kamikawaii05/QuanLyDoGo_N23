@@ -1,22 +1,22 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyCuaHangDoGo\\",
+  "WorkspaceRootPath": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F3225525-6563-406D-BF74-0CE0BB28A622}|QLCHDoGo.DTO\\QLCHDoGo.DTO.csproj|d:\\hki_25-26\\c\u00F4ng ngh\u1EC7 ph\u1EA7n m\u1EC1m\\quanlycuahangdogo\\qlchdogo.dto\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3997A202-93FC-4B68-95C6-3B4D704557DC}|QLCHDoGo.UI\\QLCHDoGo.UI.csproj|D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\qlchdogo.ui\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{3997A202-93FC-4B68-95C6-3B4D704557DC}|QLCHDoGo.UI\\QLCHDoGo.UI.csproj|solutionrelative:qlchdogo.ui\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3225525-6563-406D-BF74-0CE0BB28A622}|QLCHDoGo.DTO\\QLCHDoGo.DTO.csproj|d:\\hki_25-26\\c\u00F4ng ngh\u1EC7 ph\u1EA7n m\u1EC1m\\quanlydogo_n23\\qlchdogo.dto\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F3225525-6563-406D-BF74-0CE0BB28A622}|QLCHDoGo.DTO\\QLCHDoGo.DTO.csproj|solutionrelative:qlchdogo.dto\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{78724749-0CE0-4A79-9400-C8728F694579}|QLCHDoGo.DAL\\QLCHDoGo.DAL.csproj|d:\\hki_25-26\\c\u00F4ng ngh\u1EC7 ph\u1EA7n m\u1EC1m\\quanlycuahangdogo\\qlchdogo.dal\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{78724749-0CE0-4A79-9400-C8728F694579}|QLCHDoGo.DAL\\QLCHDoGo.DAL.csproj|D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\qlchdogo.dal\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{78724749-0CE0-4A79-9400-C8728F694579}|QLCHDoGo.DAL\\QLCHDoGo.DAL.csproj|solutionrelative:qlchdogo.dal\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7DEA1E88-DDCF-4800-8667-E9007A2378C6}|QLCHDoGo.BLL\\QLCHDoGo.BLL.csproj|d:\\hki_25-26\\c\u00F4ng ngh\u1EC7 ph\u1EA7n m\u1EC1m\\quanlycuahangdogo\\qlchdogo.bll\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{7DEA1E88-DDCF-4800-8667-E9007A2378C6}|QLCHDoGo.BLL\\QLCHDoGo.BLL.csproj|D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\qlchdogo.bll\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7DEA1E88-DDCF-4800-8667-E9007A2378C6}|QLCHDoGo.BLL\\QLCHDoGo.BLL.csproj|solutionrelative:qlchdogo.bll\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3997A202-93FC-4B68-95C6-3B4D704557DC}|QLCHDoGo.UI\\QLCHDoGo.UI.csproj|d:\\hki_25-26\\c\u00F4ng ngh\u1EC7 ph\u1EA7n m\u1EC1m\\quanlycuahangdogo\\qlchdogo.ui\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{3997A202-93FC-4B68-95C6-3B4D704557DC}|QLCHDoGo.UI\\QLCHDoGo.UI.csproj|solutionrelative:qlchdogo.ui\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,15 +26,15 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Class1.cs",
-              "DocumentMoniker": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyCuaHangDoGo\\QLCHDoGo.DTO\\Class1.cs",
+              "DocumentMoniker": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\QLCHDoGo.DTO\\Class1.cs",
               "RelativeDocumentMoniker": "QLCHDoGo.DTO\\Class1.cs",
-              "ToolTip": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyCuaHangDoGo\\QLCHDoGo.DTO\\Class1.cs",
+              "ToolTip": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\QLCHDoGo.DTO\\Class1.cs",
               "RelativeToolTip": "QLCHDoGo.DTO\\Class1.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -43,37 +43,35 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Class1.cs",
-              "DocumentMoniker": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyCuaHangDoGo\\QLCHDoGo.DAL\\Class1.cs",
+              "DocumentMoniker": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\QLCHDoGo.DAL\\Class1.cs",
               "RelativeDocumentMoniker": "QLCHDoGo.DAL\\Class1.cs",
-              "ToolTip": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyCuaHangDoGo\\QLCHDoGo.DAL\\Class1.cs",
+              "ToolTip": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\QLCHDoGo.DAL\\Class1.cs",
               "RelativeToolTip": "QLCHDoGo.DAL\\Class1.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-18T10:24:12.555Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyCuaHangDoGo\\QLCHDoGo.BLL\\Class1.cs",
-              "RelativeDocumentMoniker": "QLCHDoGo.BLL\\Class1.cs",
-              "ToolTip": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyCuaHangDoGo\\QLCHDoGo.BLL\\Class1.cs",
-              "RelativeToolTip": "QLCHDoGo.BLL\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-18T10:23:40.995Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-18T10:24:12.555Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\QLCHDoGo.BLL\\Class1.cs",
+              "RelativeDocumentMoniker": "QLCHDoGo.BLL\\Class1.cs",
+              "ToolTip": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\QLCHDoGo.BLL\\Class1.cs",
+              "RelativeToolTip": "QLCHDoGo.BLL\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T10:23:40.995Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyCuaHangDoGo\\QLCHDoGo.UI\\Form1.cs",
+              "DocumentMoniker": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\QLCHDoGo.UI\\Form1.cs",
               "RelativeDocumentMoniker": "QLCHDoGo.UI\\Form1.cs",
-              "ToolTip": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyCuaHangDoGo\\QLCHDoGo.UI\\Form1.cs [Design]",
+              "ToolTip": "D:\\HKI_25-26\\C\u00D4NG NGH\u1EC6 PH\u1EA6N M\u1EC0M\\QuanLyDoGo_N23\\QLCHDoGo.UI\\Form1.cs [Design]",
               "RelativeToolTip": "QLCHDoGo.UI\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-18T10:21:01.035Z",
