@@ -10,7 +10,7 @@
 
 # API tokens and sensitive data
 privatetokenapigoogle.txt
-App.config
+
 *.txt
 *.key
 *.pem
