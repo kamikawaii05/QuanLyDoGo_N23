@@ -3,14 +3,14 @@
 /obj/
 
 # Visual Studio workspace
-/.vs/
+.vs/
 
 # NuGet packages (restore on demand)
 /packages/
 
 # API tokens and sensitive data
 privatetokenapigoogle.txt
-App.config
+# App.config
 *.txt
 *.key
 *.pem
