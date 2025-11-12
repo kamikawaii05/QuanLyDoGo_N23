@@ -1,0 +1,211 @@
+﻿<UserControl x:Class="FurnitureManagement.cfrm_Homepage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FurnitureManagement"
+             xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+             mc:Ignorable="d" 
+             d:DesignHeight="632" d:DesignWidth="723"
+             Background="#FFACBDAA">
+
+    <UserControl.Resources>
+        <!-- Style chung cho các thẻ (cards) -->
+        <Style x:Key="StatCardBorder" TargetType="Border">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="1" BlurRadius="10" Color="#CCC" Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 4 màu nền khác nhau cho 4 thẻ trên cùng -->
+        <Style x:Key="CardBlue" TargetType="Border" BasedOn="{StaticResource StatCardBorder}">
+            <Setter Property="Background" Value="#E6F4FF"/>
+        </Style>
+        <Style x:Key="CardGreen" TargetType="Border" BasedOn="{StaticResource StatCardBorder}">
+            <Setter Property="Background" Value="#E4F8F0"/>
+        </Style>
+        <Style x:Key="CardOrange" TargetType="Border" BasedOn="{StaticResource StatCardBorder}">
+            <Setter Property="Background" Value="#FFF6E8"/>
+        </Style>
+        <Style x:Key="CardRed" TargetType="Border" BasedOn="{StaticResource StatCardBorder}">
+            <Setter Property="Background" Value="#FFEEF0"/>
+        </Style>
+
+        <!-- Style cho Icon trên thẻ -->
+        <!-- SỬA LỖI: fa:IconImage dùng Width/Height, không dùng FontSize -->
+        <Style x:Key="StatIcon" TargetType="fa:IconImage">
+            <Setter Property="Width" Value="20"/>
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Style cho Text tiêu đề trên thẻ (VD: TODAY'S SALES) -->
+        <Style x:Key="StatTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#777"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <!-- Style cho Text số liệu chính (VD: 14.873.000đ) -->
+        <Style x:Key="StatValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#333"/>
+        </Style>
+
+        <!-- ĐÃ XÓA: Style "StatIcon" bị trùng lặp đã được xóa khỏi đây -->
+
+        <!-- Style cho thẻ bên trái (Last 7 Days) -->
+        <Style x:Key="ReportCard" TargetType="Border" BasedOn="{StaticResource StatCardBorder}">
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <!-- Layout chính của Dashboard -->
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Hàng 0: cho 4 thẻ trên cùng -->
+            <RowDefinition Height="*"/>
+            <!-- Hàng 1: cho nội dung bên dưới -->
+        </Grid.RowDefinitions>
+
+        <!-- Hàng 0: 4 thẻ trên cùng (dùng UniformGrid để tự chia đều) -->
+        <UniformGrid Grid.Row="0" Columns="4">
+
+            <!-- Thẻ 1: Today's Sales -->
+            <Border Style="{StaticResource CardBlue}">
+                <Grid Margin="-7,0,-4,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="TODAY'S SALES" Style="{StaticResource StatTitle}"/>
+                        <TextBlock Text="14.873.000đ" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                    <fa:IconImage Icon="MoneyBillWave" Style="{StaticResource StatIcon}" Foreground="#007BFF" HorizontalAlignment="Right" Margin="0,-1,15,0" VerticalAlignment="Top"/>
+                </Grid>
+            </Border>
+
+            <!-- Thẻ 2: Orders Today -->
+            <Border Style="{StaticResource CardGreen}">
+                <Grid Margin="-7,0,-4,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="ORDERS TODAY" Style="{StaticResource StatTitle}"/>
+                        <TextBlock Text="1" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                    <fa:IconImage Icon="ShoppingCart" Style="{StaticResource StatIcon}" Foreground="#28A745" HorizontalAlignment="Right" Margin="0,-1,16,0" VerticalAlignment="Top"/>
+                </Grid>
+            </Border>
+
+            <!-- Thẻ 3: Items Sold Today -->
+            <Border Style="{StaticResource CardOrange}">
+                <Grid Margin="-7,0,-4,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="ITEMS SOLD TODAY" Style="{StaticResource StatTitle}"/>
+                        <TextBlock Text="1" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                    <fa:IconImage Icon="Box" Style="{StaticResource StatIcon}" Foreground="#FFC107" HorizontalAlignment="Right" Margin="0,-5,-5,0" VerticalAlignment="Top"/>
+                </Grid>
+            </Border>
+
+            <!-- Thẻ 4: Customers Today -->
+            <Border Style="{StaticResource CardRed}">
+                <Grid Margin="-7,0,-4,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="CUSTOMERS TODAY" Style="{StaticResource StatTitle}"/>
+                        <TextBlock Text="1" Style="{StaticResource StatValue}"/>
+                    </StackPanel>
+                    <fa:IconImage Icon="Users" Style="{StaticResource StatIcon}" Foreground="#DC3545" HorizontalAlignment="Right" Margin="0,-1,-6,0" VerticalAlignment="Top"/>
+                </Grid>
+            </Border>
+
+        </UniformGrid>
+
+        <!-- Hàng 1: Nội dung bên dưới -->
+        <Grid Grid.Row="1" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <!-- Cột 0: Thẻ Last 7 Days (rộng tự động) -->
+                <ColumnDefinition Width="*"/>
+                <!-- Cột 1: Biểu đồ (lấp đầy) -->
+            </Grid.ColumnDefinitions>
+
+            <!-- Cột 0: Thẻ Last 7 Days -->
+            <Border Grid.Column="0" Style="{StaticResource ReportCard}" Width="250" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="Last 7 Days" FontSize="16" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <Grid Margin="0,5">
+                        <TextBlock Text="Total Sales:" HorizontalAlignment="Left" Foreground="#555"/>
+                        <TextBlock Text="78.172.000đ" HorizontalAlignment="Right" FontWeight="Bold"/>
+                    </Grid>
+                    <Grid Margin="0,5">
+                        <TextBlock Text="Orders:" HorizontalAlignment="Left" Foreground="#555"/>
+                        <TextBlock Text="4" HorizontalAlignment="Right" FontWeight="Bold"/>
+                    </Grid>
+                    <Grid Margin="0,5">
+                        <TextBlock Text="Items Sold:" HorizontalAlignment="Left" Foreground="#555"/>
+                        <TextBlock Text="6" HorizontalAlignment="Right" FontWeight="Bold"/>
+                    </Grid>
+                    <Grid Margin="0,5,0,20">
+                        <TextBlock Text="Customers:" HorizontalAlignment="Left" Foreground="#555"/>
+                        <TextBlock Text="3" HorizontalAlignment="Right" FontWeight="Bold"/>
+                    </Grid>
+
+                    <Button Content="View Full Reports" Height="35" Cursor="Hand" Background="White" BorderBrush="#DDD" BorderThickness="1">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" 
+                                                    BorderBrush="{TemplateBinding BorderBrush}" 
+                                                    BorderThickness="{TemplateBinding BorderThickness}" 
+                                                    CornerRadius="5">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#F8F8F8"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Cột 1: Biểu đồ (Placeholder) -->
+            <Border Grid.Column="1" Style="{StaticResource ReportCard}" Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Sales Trend (Last 30 Days)" FontSize="16" FontWeight="Bold" Margin="0,0,0,15"/>
+                    <Grid Background="#FAFAFA" Height="300" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="260*"/>
+                            <ColumnDefinition Width="103*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Biểu đồ Bán hàng (Sales Chart) sẽ hiển thị ở đây" 
+                                   HorizontalAlignment="Left" 
+                                   VerticalAlignment="Center" 
+                                   FontSize="14" 
+                                   Foreground="Gray" Grid.ColumnSpan="2" Margin="34,0,0,0"/>
+                        <!-- 
+                        GHI CHÚ: 
+                        Để thêm biểu đồ thật, bạn cần dùng một thư viện bên ngoài như LiveCharts.Wpf.
+                        Bạn có thể cài nó qua NuGet và thêm <lvc:CartesianChart ... /> vào đây.
+                        -->
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Grid>
+</UserControl>

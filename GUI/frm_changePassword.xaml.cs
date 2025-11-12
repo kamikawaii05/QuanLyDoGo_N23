@@ -17,9 +17,9 @@ namespace FurnitureManagement
     /// <summary>
     /// Interaction logic for frm_signup.xaml
     /// </summary>
-    public partial class frm_signup : Window
+    public partial class frm_changePassword : Window
     {
-        public frm_signup()
+        public frm_changePassword()
         {
             InitializeComponent();
         }

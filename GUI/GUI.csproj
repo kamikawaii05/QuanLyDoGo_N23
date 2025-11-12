@@ -65,12 +65,28 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="cfrm_Customer.xaml.cs">
+      <DependentUpon>cfrm_Customer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="cfrm_Homepage.xaml.cs">
+      <DependentUpon>cfrm_Homepage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="cfrm_Report.xaml.cs">
+      <DependentUpon>cfrm_Report.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="cfrm_Sale.xaml.cs">
+      <DependentUpon>cfrm_Sale.xaml</DependentUpon>
+    </Compile>
     <Compile Include="frm_login.xaml.cs">
       <DependentUpon>frm_login.xaml</DependentUpon>
     </Compile>
     <Compile Include="frm_changePassword.xaml.cs">
       <DependentUpon>frm_changePassword.xaml</DependentUpon>
     </Compile>
+    <Compile Include="frm_MainSystem.xaml.cs">
+      <DependentUpon>frm_MainSystem.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="NavigationManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -98,6 +114,22 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="cfrm_Customer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cfrm_Homepage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cfrm_Report.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cfrm_Sale.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="frm_login.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -106,10 +138,26 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="frm_MainSystem.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Assets\color.jpg" />
+  </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BLL\BLL.csproj">
+      <Project>{c78db3c9-96e2-4f91-9bfc-05aae5238348}</Project>
+      <Name>BLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DTO\DTO.csproj">
+      <Project>{7f1a2ab9-8aca-46c5-9d5f-47b5b314b708}</Project>
+      <Name>DTO</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
