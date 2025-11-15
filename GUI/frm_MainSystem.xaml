@@ -8,10 +8,8 @@
         Width="1024" Height="756">
 
     <Window.Resources>
-        <!-- ... Tất cả Style của bạn giữ nguyên ... -->
         <Style x:Key="sibarButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#FFF6F2DD" />
-            <!-- SỬA LỖI: Thêm dấu # vào trước mã màu -->
             <Setter Property="Foreground" Value="#1E2D4C" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="BorderThickness" Value="0" />
@@ -61,36 +59,53 @@
         <Style x:Key="headerIconButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="Cursor" Value="Hand"/>
+
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <ContentPresenter/>
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="BorderBrush" Value="Transparent"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="BorderBrush" Value="Transparent"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
+        
+        
 
     </Window.Resources>
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <!-- Cột 0: Sidebar, đặt tên x:Name="SidebarColumn" -->
             <ColumnDefinition x:Name="SidebarColumn" Width="250"/>
-            <!-- Cột 1: Nội dung chính, lấp đầy phần còn lại -->
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Sidebar (Cột 0) -->
         <Border Grid.Column="0" 
                 Background="#FFF6F2DD" 
                 RenderTransformOrigin="-0.623,0.468">
 
             <StackPanel Margin="0,0,0,1">
 
-                <!-- === SỬA ĐỔI TẠI ĐÂY === -->
-                <!-- 1. Bọc Image trong một Button "tàng hình" -->
-                <!-- 2. Gán sự kiện Click="DashboardButton_Click" cho Button -->
                 <Button Background="Transparent" 
                         BorderThickness="0" 
                         Cursor="Hand"
@@ -99,9 +114,7 @@
 
                     <Image Source="/Assets/logo.png" Height="144" Width="301"/>
                 </Button>
-                <!-- === KẾT THÚC SỬA ĐỔI === -->
 
-                <!-- Nút Dashboard thật (bây giờ lặp lại, có thể bạn muốn xóa?) -->
                 <Button Style="{StaticResource sibarButtonStyle}" Click="DashboardButton_Click" >
                     <StackPanel Orientation="Horizontal">
                         <fa:IconImage Icon="Home" Style="{StaticResource menuIcon}"/>
@@ -157,36 +170,32 @@
                         <TextBlock Text="Users" Style="{StaticResource menuText}"/>
                     </StackPanel>
                 </Button>
+                <Button Style="{StaticResource sibarButtonStyle}" Click="ExitButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <fa:IconImage Icon="ArrowRightFromBracket" Style="{StaticResource menuIcon}"/>
+                        <TextBlock Text="Exit" Style="{StaticResource menuText}"/>
+                    </StackPanel>
+                </Button>
             </StackPanel>
 
         </Border>
 
-        <!-- KHU VỰC NỘI DUNG CHÍNH (CỘT 1) -->
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
-                <!-- Hàng 0: Dành cho Header Bar, cao 60 -->
                 <RowDefinition Height="60"/>
-                <!-- Hàng 1: Dành cho nội dung chính, lấp đầy phần còn lại -->
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- ====== HEADER BAR (HÀNG 0) ====== -->
             <Border Grid.Row="0" Background="White"
                     BorderBrush="#EEE" BorderThickness="0,0,0,1">
-                <!-- Dùng Grid để căn lề trái / phải -->
                 <Grid Margin="20,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
-                        <!-- Căn trái -->
                         <ColumnDefinition Width="*"/>
-                        <!-- Giãn ra -->
                         <ColumnDefinition Width="Auto"/>
-                        <!-- Căn phải -->
                     </Grid.ColumnDefinitions>
 
-                    <!-- Nội dung bên trái: Icon + Title -->
                     <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                        <!-- THÊM: Click="HamburgerButton_Click" -->
                         <Button Style="{StaticResource headerIconButton}" 
                                 Click="HamburgerButton_Click"
                                 VerticalAlignment="Center"
@@ -194,34 +203,32 @@
                             <fa:IconImage Icon="Bars" Style="{StaticResource headerIcon}"/>
                         </Button>
 
-                        <!-- Đặt tên x:Name="PageTitle" cho TextBlock -->
                         <TextBlock x:Name="PageTitle" Text="Dashboard" FontSize="20" FontWeight="SemiBold" 
                                    Foreground="#333" VerticalAlignment="Center"/>
                     </StackPanel>
 
-                    <!-- Nội dung bên phải: User Info -->
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <fa:IconImage Icon="UserCircle" Style="{StaticResource headerIcon}" Margin="0,0,10,0"/>
-                        <TextBlock Text="Welcome, Administrator" VerticalAlignment="Center" Foreground="#555"/>
+
+                        <Button x:Name="UserProfileButton" Style="{StaticResource headerIconButton}" Click="profileButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <fa:IconImage Icon="UserCircle" Style="{StaticResource headerIcon}" Margin="0,0,10,0"/>
+                                <TextBlock x:Name="name" VerticalAlignment="Center" Foreground="#555"/>
+                            </StackPanel>
+
+                        </Button>
                         <Button Style="{StaticResource headerIconButton}" Margin="10,0,0,0">
                             <fa:IconImage Icon="Cog" Style="{StaticResource headerIcon}"/>
                         </Button>
+
                     </StackPanel>
                 </Grid>
             </Border>
 
-            <!-- ====== SỬA ĐỔI: THÊM SCROLLVIEWER ====== -->
-            <!-- Bọc khu vực nội dung chính trong ScrollViewer -->
+
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-
-                <!-- Đặt x:Name vào đây để code C# load UserControl vào đúng chỗ -->
-                <!-- Xóa "Grid.Row="1" khỏi đây vì nó đã nằm trong ScrollViewer -->
                 <Grid x:Name="MainContentArea" Background="WhiteSmoke">
-                    <!-- Các UserControl (form con) sẽ được load vào đây -->
                 </Grid>
-
             </ScrollViewer>
-            <!-- === KẾT THÚC SCROLLVIEWER === -->
 
         </Grid>
 

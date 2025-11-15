@@ -1,6 +1,4 @@
-﻿
-
---========================================================
+﻿--========================================================
 -- Drop existing database (if any)
 --========================================================
 IF EXISTS (SELECT name FROM sys.databases WHERE name = N'FurnitureDB')
@@ -37,6 +35,7 @@ GO
 CREATE TABLE Users (
     ID_An INT IDENTITY(1,1) NOT NULL,
     UserID AS ('US' + RIGHT('000000' + CAST(ID_An AS VARCHAR(6)), 6)) PERSISTED PRIMARY KEY,
+    UserName NVARCHAR(50) NOT NULL UNIQUE,
     FullName NVARCHAR(100) NOT NULL,
     Email NVARCHAR(100) NOT NULL UNIQUE,
     PasswordHash VARBINARY(64) NOT NULL,
@@ -54,9 +53,9 @@ GO
 -- Default admin account
 INSERT INTO Users (FullName, Email, PasswordHash, RoleID)
 VALUES
-(N'System Administrator', N'admin@gmail.com', HASHBYTES('SHA2_256', N'admin'), 1);
+(N'Staff', N'staff@gmail.com', HASHBYTES('SHA2_256', N'staff'), 1);
 GO
-
+select * from Users;
 --========================================================
 -- 3. Customer Management
 --========================================================

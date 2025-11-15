@@ -18,13 +18,13 @@ namespace BLL
             }
             if (!IsValidEmail(email))
             {
-                throw new ArgumentException("Email không đúng định dạng.");
+                throw new ArgumentException("Email is not in correct format!");
             }
             if (string.IsNullOrWhiteSpace(password))
             {
                 throw new ArgumentException("Please enter your password!");
             }
-
+           
             try
             {
                 byte[] storedHash = userRepo.getPasswordHash(email);
@@ -80,5 +80,15 @@ namespace BLL
                 return false;
             }
         }
+        public string createUsernameByEmail(string email)
+        {
+            int atIndex = email.IndexOf('@');
+            if (atIndex > 0)
+            {
+                return email.Substring(0, atIndex);
+            }
+            return email;
+        }
+        
     }
 }

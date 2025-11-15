@@ -10,20 +10,13 @@ namespace FurnitureManagement
     {
         private readonly Grid _mainContentArea;
         private readonly TextBlock _pageTitle;
-
-        public NavigationManager(Grid mainContentArea, TextBlock pageTitle)
+        private readonly TextBlock _username;
+        public NavigationManager(Grid mainContentArea, TextBlock pageTitle, TextBlock username)
         {
             _mainContentArea = mainContentArea;
             _pageTitle = pageTitle;
+            _username = username;
         }
-
-        /// <summary>
-        /// THAY ĐỔI LỚN:
-        /// Hàm này giờ đây là Generic. Nó có thể nhận vào bất kỳ
-        /// UserControl nào và tự động tạo mới (new) nó.
-        /// "where TControl : UserControl, new()" có nghĩa là:
-        /// TControl phải là một UserControl và phải có hàm khởi tạo (constructor) rỗng.
-        /// </summary>
         public void NavigateTo<TControl>(string title) where TControl : UserControl, new()
         {
             TControl userControl = new TControl();
@@ -34,6 +27,10 @@ namespace FurnitureManagement
 
             _pageTitle.Text = title;
         }
-        
+        public void setUsername(string username)
+        {
+            _username.Text = $"Welcome, {username}!";
+        }
+
     }
 }

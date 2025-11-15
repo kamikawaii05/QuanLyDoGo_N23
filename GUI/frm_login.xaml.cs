@@ -1,6 +1,6 @@
-﻿using System;
+﻿using BLL;
+using System;
 using System.Windows;
-using BLL;
 
 namespace FurnitureManagement
 {
@@ -12,6 +12,7 @@ namespace FurnitureManagement
             InitializeComponent();
         }
 
+
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             txtErrorMessage.Visibility = Visibility.Collapsed;
@@ -20,11 +21,15 @@ namespace FurnitureManagement
             {
                 string email = txtUsername.Text;
                 string password = txtPassword.Password;
-                bool loginSuccess = account.Login(email, password);
 
+                //dèautl account for admin
+                bool admin = (email == "admin@gmail.com" && password == "admin");
+                // account for staff
+                bool loginSuccess = account.Login(email, password);
+                
                 if (loginSuccess)
                 {
-                    frm_MainSystem mainSystem = new frm_MainSystem();
+                    frm_MainSystem mainSystem = new frm_MainSystem(email);
                     mainSystem.Show();
                     this.Close();
                 }

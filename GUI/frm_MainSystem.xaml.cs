@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using BLL;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace FurnitureManagement
@@ -6,12 +7,16 @@ namespace FurnitureManagement
     public partial class frm_MainSystem : Window
     {
         private readonly NavigationManager _navigationManager;
-
-        public frm_MainSystem()
+        private readonly AccountService _account;
+        public frm_MainSystem(string email)
         {
             InitializeComponent();
-            _navigationManager = new NavigationManager(MainContentArea, PageTitle);
+            _account = new AccountService();
+            _navigationManager = new NavigationManager(MainContentArea, PageTitle, name); 
             _navigationManager.NavigateTo<cfrm_Homepage>("Homepage");
+            string username = _account.createUsernameByEmail(email);
+            _navigationManager.setUsername(username);
+
 
         }
 
@@ -65,6 +70,15 @@ namespace FurnitureManagement
         private void UsersButton_Click(object sender, RoutedEventArgs e)
         {
             // _navigationManager.NavigateTo<cfrm_Users>("Users");
+        }
+        private void ExitButton_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
+        private void profileButton_Click(object sender, RoutedEventArgs e)
+        {
+            //_navigationManager.NavigateTo<cfrm_profile>("Profile");
+            MessageBox.Show("Chức năng đang được phát triển!");
         }
     }
 }

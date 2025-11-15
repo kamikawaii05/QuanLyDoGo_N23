@@ -1,5 +1,6 @@
 ﻿using furnitureManagement;
 using System;
+using System.Data;
 using System.Data.SqlClient;
 
 namespace FurnitureManagement.DAL
@@ -22,7 +23,7 @@ namespace FurnitureManagement.DAL
             }
             catch (Exception ex)
             {
-                throw new Exception($"Lỗi khi kiểm tra đăng nhập: {ex.Message}");
+                throw new Exception($"Error: {ex.Message}");
             }
         }
         public byte[] getPasswordHash(string email)
@@ -47,8 +48,102 @@ namespace FurnitureManagement.DAL
             }
             catch (Exception ex)
             {
-                throw new Exception($"Lỗi khi lấy PasswordHash: {ex.Message}");
+                throw new Exception($"Error: {ex.Message}");
             }
         }
+        public string getUserByEmail(string email)
+        {
+            string q = "select UserId from Users where Email = @Email";
+            SqlParameter[] sqlParameters =
+            {
+                new SqlParameter("@Email", email)
+            };
+            try
+            {
+                object result = data.executeScalar(q, sqlParameters);
+                if (result != null && result != DBNull.Value)
+                {
+                    return (string)result;
+                }
+                else
+                {
+                    return "";
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error: {ex.Message}");
+            }
+        }
+        public DataTable getALLUsers()
+        {
+            string q = "select * from Users";
+            try
+            {
+                return data.executeQuery(q);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error: {ex.Message}");
+            }
+        }
+        public bool changePassword(string email, string newPassword)
+        {
+            string q = "update Users set Password = @Password where Email = @Email";
+            SqlParameter[] sqlParameters =
+            {
+                new SqlParameter("@Email", email),
+                new SqlParameter("@Password", newPassword)
+            };
+            try
+            {
+                int rowsAffected = data.executeNonQuery(q, sqlParameters);
+                return rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error: {ex.Message}");
+            }
+        }
+        public bool deleteUser(string userId)
+        {
+            string q = "delete from Users where UserID = @UserID";
+            SqlParameter[] sqlParameters =
+            {
+                new SqlParameter("@UserID", userId)
+            };
+            try
+            {
+                int rowsAffected = data.executeNonQuery(q, sqlParameters);
+                return rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error: {ex.Message}");
+            }
+        }
+        public bool UserRole(string role)
+        {
+            string q = "selecy RoleID from Roles where RoleName = @RoleName";
+            SqlParameter[] sqlParameters =
+            {
+                new SqlParameter("@RoleName", role)
+            };
+            try
+            {
+                int roleId = (int)data.executeScalar(q, sqlParameters);
+                return roleId > 0;
+            }
+            catch( Exception ex)
+            {
+                throw new Exception($"Error: {ex.Message}");
+            }
+        }
+
+        //public string regenerateLoginToken(string UserID)
+        //{
+        //    string newToken = Guid.NewGuid().ToString();
+
+        //}
     }
 }

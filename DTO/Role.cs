@@ -11,4 +11,9 @@ namespace FurnitureManagement.DTO
         public int RoleID { get; set; }
         public string RoleName { get; set; }
     }
+    public enum RoleEnum
+    {
+        Admin = 1,
+        Staff = 2
+    }
 }
