@@ -1,7 +1,6 @@
 ﻿using FurnitureManagement.DAL;
+using FurnitureManagement.DTO;
 using System;
-using System.Text; 
-using System.Security.Cryptography;
 using System.Net.Mail;
 
 namespace BLL
@@ -9,65 +8,108 @@ namespace BLL
     public class AccountService
     {
         private UsersRepo userRepo = new UsersRepo();
-
-        public bool Login(string email, string password)
+        public enum LoginResult
         {
-            if (string.IsNullOrWhiteSpace(email))
-            {
-                throw new ArgumentException("Please enter your email!");
-            }
-            if (!IsValidEmail(email))
-            {
-                throw new ArgumentException("Email is not in correct format!");
-            }
-            if (string.IsNullOrWhiteSpace(password))
-            {
-                throw new ArgumentException("Please enter your password!");
-            }
-           
+            Failed,
+            Success,
+            FirstLogin
+        }
+        public LoginResult Login(string email, string password)
+        {
             try
             {
-                byte[] storedHash = userRepo.getPasswordHash(email);
+                if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+                    throw new ArgumentException("Email and password are required!");
 
-                if (storedHash == null)
+                if (!IsValidEmail(email))
+                    throw new ArgumentException("Email is not in correct format!");
+
+                Users user = userRepo.GetByEmail(email);
+
+                if (user == null)
+                    return LoginResult.Failed;
+
+                if (!PasswordHasher.VerifyHash(password, user.PasswordHash))
                 {
-                    return false; 
+                    return LoginResult.Failed;
                 }
 
-                byte[] passwordHash = ComputeSha256Hash(password);
+                if (user.LastLogin == null)
+                {
+                    return LoginResult.FirstLogin;
+                }
 
-                return CompareByteArrays(storedHash, passwordHash);
+                userRepo.UpdateLastLogin(email);
+                return LoginResult.Success;
             }
             catch (Exception ex)
             {
-                throw new Exception("Login failed: " + ex.Message);
-            }
-        }
-        private byte[] ComputeSha256Hash(string rawData)
-        {
-            using (SHA256 sha256Hash = SHA256.Create())
-            {
-                byte[] bytes = Encoding.Unicode.GetBytes(rawData);
-                return sha256Hash.ComputeHash(bytes);
+                throw new Exception("Login failed: " + ex.Message, ex);
             }
         }
 
-        private bool CompareByteArrays(byte[] a, byte[] b)
+        public bool changePassword(string email, string oldPassword, string newPassword)
         {
-            if (a.Length != b.Length)
+            try
             {
-                return false;
-            }
-            for (int i = 0; i < a.Length; i++)
-            {
-                if (a[i] != b[i])
+                Users user = userRepo.GetByEmail(email);
+                if (user == null)
+                    throw new Exception("User does not exist!");
+
+                if (!PasswordHasher.VerifyHash(oldPassword, user.PasswordHash))
                 {
-                    return false;
+                    throw new Exception("Old password is incorrect!");
                 }
-            }
-            return true;
-        }
 
+                byte[] newHash = PasswordHasher.CreateHash(newPassword);
+
+                bool update = userRepo.changePassword(email, newHash);
+                if (!update)
+                    throw new Exception("Failed to update password!");
+
+                userRepo.UpdateLastLogin(email);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Change password failed: " + ex.Message, ex);
+            }
+        }
+        public bool SetNewPassword(string email, string newPassword)
+        {
+            try
+            {
+                byte[] newHash = PasswordHasher.CreateHash(newPassword);
+
+                bool update = userRepo.changePassword(email, newHash);
+                if (!update)
+                    throw new Exception("Failed to update password!");
+
+                userRepo.UpdateLastLogin(email);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Set password failed: " + ex.Message, ex);
+            }
+        }
+        public bool RegisterUser(Users userData, string password)
+        {
+            try
+            {
+                if (userRepo.EmailExists(userData.Email))
+                    throw new Exception($"Email '{userData.Email}' is already registered.");
+
+                userData.PasswordHash = PasswordHasher.CreateHash(password);
+
+                bool isCreated = userRepo.InsertUser(userData);
+                return isCreated;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Registration failed: " + ex.Message, ex);
+            }
+        }
         private bool IsValidEmail(string email)
         {
             try
@@ -75,11 +117,9 @@ namespace BLL
                 var addr = new MailAddress(email);
                 return addr.Address == email;
             }
-            catch
-            {
-                return false;
-            }
+            catch { return false; }
         }
+
         public string createUsernameByEmail(string email)
         {
             int atIndex = email.IndexOf('@');
@@ -89,6 +129,5 @@ namespace BLL
             }
             return email;
         }
-        
     }
 }

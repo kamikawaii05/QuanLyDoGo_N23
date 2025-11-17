@@ -3,8 +3,7 @@
 namespace FurnitureManagement
 {
     /// <summary>
-    /// Class riêng biệt dùng để quản lý việc điều hướng
-    /// và tải các UserControl vào khu vực nội dung chính.
+    /// A separate class is set up to manage the navigation process.
     /// </summary>
     public class NavigationManager
     {

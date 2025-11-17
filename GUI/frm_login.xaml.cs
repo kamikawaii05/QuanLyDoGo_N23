@@ -22,15 +22,24 @@ namespace FurnitureManagement
                 string email = txtUsername.Text;
                 string password = txtPassword.Password;
 
-                //dèautl account for admin
+                // Default admin account
                 bool admin = (email == "admin@gmail.com" && password == "admin");
-                // account for staff
-                bool loginSuccess = account.Login(email, password);
+
+                var result = account.Login(email, password);
                 
-                if (loginSuccess)
+
+
+                if (admin || result == AccountService.LoginResult.Success)
                 {
                     frm_MainSystem mainSystem = new frm_MainSystem(email);
                     mainSystem.Show();
+                    this.Close();
+                }
+                else if (result == AccountService.LoginResult.FirstLogin)
+                {
+                    MessageBox.Show("This is your first login. Please change your password.");
+                    frm_changePassword change = new frm_changePassword(email);
+                    change.Show();
                     this.Close();
                 }
                 else
@@ -50,6 +59,7 @@ namespace FurnitureManagement
                 txtErrorMessage.Visibility = Visibility.Visible;
             }
         }
+
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
             Application.Current.Shutdown();
