@@ -6,11 +6,10 @@
              xmlns:local="clr-namespace:FurnitureManagement"
              xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="800"
+             d:DesignHeight="632" d:DesignWidth="723"
              Background="#F4F7FC">
 
     <UserControl.Resources>
-        <!-- Style cho nút "Add New Customer" -->
         <Style x:Key="AddNewButton" TargetType="Button">
             <Setter Property="Background" Value="#007BFF"/>
             <Setter Property="Foreground" Value="White"/>
@@ -36,7 +35,6 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Style cho nút Sửa (Edit) trong DataGrid -->
         <Style x:Key="EditButton" TargetType="Button">
             <Setter Property="Background" Value="#E6F4FF"/>
             <Setter Property="Foreground" Value="#007BFF"/>
@@ -59,7 +57,6 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Style cho nút Xóa (Delete) trong DataGrid -->
         <Style x:Key="DeleteButton" TargetType="Button" BasedOn="{StaticResource EditButton}">
             <Setter Property="Background" Value="#FFEEF0"/>
             <Setter Property="Foreground" Value="#DC3545"/>
@@ -70,7 +67,6 @@
             </Style.Triggers>
         </Style>
 
-        <!-- === STYLE CHO DATAGRID (Giống cfrm_Sale) === -->
         <Style x:Key="DataGridHeaderStyle" TargetType="{x:Type DataGridColumnHeader}">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -121,29 +117,23 @@
             <Setter Property="CanUserResizeColumns" Value="True"/>
             <Setter Property="CanUserSortColumns" Value="True"/>
         </Style>
-        <!-- === KẾT THÚC STYLE DATAGRID === -->
 
     </UserControl.Resources>
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- Hàng 0: Tiêu đề và Nút Add -->
             <RowDefinition Height="*"/>
-            <!-- Hàng 1: DataGrid -->
         </Grid.RowDefinitions>
 
-        <!-- Hàng 0: Tiêu đề và Nút Add -->
         <Border Background="White" CornerRadius="5" Padding="15" BorderBrush="#EEE" BorderThickness="1">
             <Grid>
-                <!-- Cột 0: Tiêu đề -->
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                     <fa:IconImage Icon="Users" Foreground="#555" Width="18" Height="18" Margin="0,0,10,0"/>
                     <TextBlock Text="Customers" FontSize="18" FontWeight="Bold" Foreground="#1E2D4C"/>
                 </StackPanel>
 
-                <!-- Cột 1: Nút Add New Customer -->
-                <Button Style="{StaticResource AddNewButton}" HorizontalAlignment="Right">
+                <Button Style="{StaticResource AddNewButton}" HorizontalAlignment="Left" Margin="504,0,0,0" Width="180" Click="addNewCustomer">
                     <StackPanel Orientation="Horizontal">
                         <fa:IconImage Icon="Plus" Width="12" Height="12" Margin="0,0,8,0" Foreground="White"/>
                         <TextBlock Text="Add New Customer"/>
@@ -152,28 +142,24 @@
             </Grid>
         </Border>
 
-        <!-- Hàng 1: DataGrid -->
         <Border Grid.Row="1" Background="White" CornerRadius="5" Margin="0,15,0,0" BorderBrush="#EEE" BorderThickness="1">
-            <DataGrid AutoGenerateColumns="False" VerticalScrollBarVisibility="Auto">
+            <DataGrid x:Name="cusTable" AutoGenerateColumns="False" VerticalScrollBarVisibility="Auto">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="Auto"/>
-                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
-                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="2*"/>
-                    <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="*"/>
-                    <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="2*"/>
-                    <DataGridTextColumn Header="Created" Binding="{Binding CreatedDate}" Width="*"/>
-
-                    <!-- Cột Actions (Sửa / Xóa) -->
+                    <DataGridTextColumn Header="ID" Binding="{Binding CustomerID}" Width="Auto"/>
+                    <DataGridTextColumn Header="Name" Binding="{Binding FullName}" Width="*"/>
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="1.2*"/>
+                    <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="1*"/>
+                    <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="1*"/>
+                    <DataGridTextColumn Header="Note" Binding="{Binding Note}" Width="1*"/>
+                    <DataGridTextColumn Header="Created" Binding="{Binding CreatedAt, StringFormat='dd/MM/yyyy'}" Width="1*"/>
                     <DataGridTemplateColumn Header="Actions" Width="Auto">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <!-- Nút Sửa -->
-                                    <Button Style="{StaticResource EditButton}" Margin="0,0,5,0">
+                                    <Button Style="{StaticResource EditButton}" Click="btnEdit_Click"  Margin="0,0,5,0">
                                         <fa:IconImage Icon="PencilAlt" Width="14" Height="14"/>
                                     </Button>
-                                    <!-- Nút Xóa -->
-                                    <Button Style="{StaticResource DeleteButton}">
+                                    <Button Style="{StaticResource DeleteButton}" Click="btnEDelete_Click">
                                         <fa:IconImage Icon="TrashAlt" Width="14" Height="14"/>
                                     </Button>
                                 </StackPanel>

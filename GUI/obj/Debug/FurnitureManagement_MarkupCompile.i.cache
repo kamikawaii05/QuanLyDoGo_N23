@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-D:\QuanLyDoGo_N23\GUI\obj\Debug\
+D:\furniture_management\GUI\obj\Debug\
 FurnitureManagement
 none
 false
 DEBUG;TRACE
-D:\QuanLyDoGo_N23\GUI\App.xaml
-81830014673
+D:\furniture_management\GUI\App.xaml
+13371544956
 
-14-1262507894
-17152905483
-cfrm_Customer.xaml;cfrm_Homepage.xaml;cfrm_profile.xaml;cfrm_Report.xaml;cfrm_Sale.xaml;frm_login.xaml;frm_changePassword.xaml;frm_MainSystem.xaml;
+19-1298098005
+17-959141320
+addCustomer.xaml;addProduct.xaml;cfrm_Customer.xaml;cfrm_Homepage.xaml;cfrm_Products.xaml;cfrm_profile.xaml;cfrm_Report.xaml;cfrm_Sale.xaml;frm_login.xaml;frm_changePassword.xaml;frm_MainSystem.xaml;updateCustomer.xaml;updateProduct.xaml;
 
-False
+True
 

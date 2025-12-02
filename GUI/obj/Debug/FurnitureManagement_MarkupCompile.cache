@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 D:\QuanLyDoGo_N23\GUI\App.xaml
-81830014673
+13371544956
 
-13768572432
+19-1298098005
 17152905483
-cfrm_Customer.xaml;cfrm_Homepage.xaml;cfrm_profile.xaml;cfrm_Report.xaml;cfrm_Sale.xaml;frm_login.xaml;frm_changePassword.xaml;frm_MainSystem.xaml;
+addCustomer.xaml;addProduct.xaml;cfrm_Customer.xaml;cfrm_Homepage.xaml;cfrm_Products.xaml;cfrm_profile.xaml;cfrm_Report.xaml;cfrm_Sale.xaml;frm_login.xaml;frm_changePassword.xaml;frm_MainSystem.xaml;updateCustomer.xaml;updateProduct.xaml;
 
-False
+True
 

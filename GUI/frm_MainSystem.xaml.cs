@@ -6,7 +6,7 @@ namespace FurnitureManagement
 {
     public partial class frm_MainSystem : Window
     {
-        private readonly NavigationManager _navigationManager;
+        public NavigationManager _navigationManager { get; set; }
         private readonly AccountService _account;
         public frm_MainSystem(string email)
         {
@@ -49,7 +49,7 @@ namespace FurnitureManagement
 
         private void ProductsButton_Click(object sender, RoutedEventArgs e)
         {
-            //_navigationManager.NavigateTo<cfrm_Products>("Products");
+            _navigationManager.NavigateTo<cfrm_Products>("Products");
         }
 
         private void CustomersButton_Click(object sender, RoutedEventArgs e)
@@ -77,8 +77,8 @@ namespace FurnitureManagement
         }
         private void profileButton_Click(object sender, RoutedEventArgs e)
         {
+            MessageBox.Show("chuc nang dang duoc phat trien");
             //_navigationManager.NavigateTo<cfrm_profile>("Profile");
-            MessageBox.Show("Chức năng đang được phát triển!");
         }
     }
 }

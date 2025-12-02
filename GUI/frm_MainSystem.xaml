@@ -210,7 +210,7 @@
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
 
                         <Button x:Name="UserProfileButton" Style="{StaticResource headerIconButton}" Click="profileButton_Click">
-                            <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" >
                                 <fa:IconImage Icon="UserCircle" Style="{StaticResource headerIcon}" Margin="0,0,10,0"/>
                                 <TextBlock x:Name="name" VerticalAlignment="Center" Foreground="#555"/>
                             </StackPanel>
