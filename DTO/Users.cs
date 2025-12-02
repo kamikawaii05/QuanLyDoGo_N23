@@ -2,10 +2,6 @@
 
 namespace FurnitureManagement.DTO
 {
-    /// <summary>
-    /// Lớp DTO này chứa thông tin người dùng (User)
-    /// dựa trên cấu trúc SQL mới của bạn.
-    /// </summary>
     public class Users
     {
         public int ID_An { get; set; }

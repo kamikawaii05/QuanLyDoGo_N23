@@ -59,6 +59,8 @@ namespace FurnitureManagement.DAL
             }
         }
 
+        
+
         public bool InsertUser(Users user)
         {
             string q = @"INSERT INTO Users 
@@ -181,5 +183,8 @@ namespace FurnitureManagement.DAL
             int r = data.executeNonQuery(q, p);
             return r > 0;
         }
+
+
+        
     }
 }

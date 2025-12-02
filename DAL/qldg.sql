@@ -12,6 +12,11 @@ GO
 CREATE DATABASE FurnitureDB;
 GO
 
+
+USE master;
+GO
+
+
 USE FurnitureDB;
 GO
 
@@ -74,6 +79,11 @@ CREATE TABLE Customers (
     Note NVARCHAR(255) NULL,
     CreatedAt DATETIME DEFAULT GETDATE()
 );
+GO
+
+INSERT INTO Customers (FullName, Phone, Email, Address, Note)
+VALUES
+(N'hihi', N'hihi@gmail.com', '012345678', N'Ha noi', '');
 GO
 
 --========================================================
@@ -323,6 +333,54 @@ VALUES
 ('IN000001', 'PR000002', 1, 5800000);
 GO
 
+
+INSERT INTO Categories (CategoryName) VALUES (N'Laptop');
+INSERT INTO Categories (CategoryName) VALUES (N'Smartphone');
+INSERT INTO Categories (CategoryName) VALUES (N'Tablet');
+INSERT INTO Categories (CategoryName) VALUES (N'Accessories');
+GO
+
 --========================================================
 -- ✅ End of Script
 --========================================================
+
+
+
+-- 1. Chuyển sang đúng database trong Connection String của bạn
+USE FurnitureDB; 
+GO
+
+-- 2. Tạo bảng Categories
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Categories]') AND type in (N'U'))
+BEGIN
+    CREATE TABLE Categories (
+        CategoryID INT IDENTITY(1,1) PRIMARY KEY,
+        CategoryName NVARCHAR(100) NOT NULL
+    );
+    -- Thêm dữ liệu mẫu
+    INSERT INTO Categories (CategoryName) VALUES (N'Laptop'), (N'Smartphone'), (N'Tablet'), (N'Accessories'), (N'Power bank');
+END
+GO
+
+-- 3. Tạo bảng Products
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Products]') AND type in (N'U'))
+BEGIN
+    CREATE TABLE Products (
+        ID_An INT IDENTITY(1,1) NOT NULL,
+        
+        -- Cột Mã Sản Phẩm tự động (VD: PR000001)
+        ProductID AS ('PR' + RIGHT('000000' + CAST(ID_An AS VARCHAR(6)), 6)) PERSISTED PRIMARY KEY, 
+        
+        CategoryID INT FOREIGN KEY REFERENCES Categories(CategoryID),
+        ProductName NVARCHAR(255) NOT NULL,
+        Description NVARCHAR(500) NULL,
+        ImagePath NVARCHAR(255) NULL,   
+        
+        CostPrice BIGINT NOT NULL DEFAULT 0,
+        SalePrice BIGINT NOT NULL DEFAULT 0,
+        StockQty INT NOT NULL DEFAULT 0,
+        MinStockQty INT NOT NULL DEFAULT 5,
+        CreatedAt DATETIME DEFAULT GETDATE()
+    );
+END
+GO
