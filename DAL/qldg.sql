@@ -45,7 +45,7 @@ CREATE TABLE Users (
     UserID AS ('US' + RIGHT('000000' + CAST(ID_An AS VARCHAR(6)), 6)) PERSISTED PRIMARY KEY,
     FullName NVARCHAR(100) NOT NULL,
     PasswordHash VARBINARY(32) NOT NULL,
-    Phone VARCHAR(15) UNIQUE,
+    Phone VARCHAR(15),
     Email NVARCHAR(100) NOT NULL UNIQUE,
     Avatar NVARCHAR(255) NULL,
     RoleID INT NOT NULL FOREIGN KEY REFERENCES Roles(RoleID),
@@ -56,6 +56,8 @@ CREATE TABLE Users (
 	IsFirstLogin BIT NOT NULL DEFAULT 1
 );
 GO
+
+ALTER TABLE Users DROP CONSTRAINT [Tên_Constraint_Unique_Của_Phone];
 
 
 
@@ -382,5 +384,47 @@ BEGIN
         MinStockQty INT NOT NULL DEFAULT 5,
         CreatedAt DATETIME DEFAULT GETDATE()
     );
+END
+GO
+
+
+
+USE FurnitureDB;
+GO
+
+DECLARE @ConstraintName NVARCHAR(255);
+
+-- 1. Tìm tên ràng buộc Unique của cột Phone trong bảng Users
+SELECT @ConstraintName = K.TABLE_NAME + '_' + K.COLUMN_NAME 
+FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS AS C
+JOIN INFORMATION_SCHEMA.KEY_COLUMN_USAGE AS K
+ON C.TABLE_NAME = K.TABLE_NAME
+AND C.CONSTRAINT_CATALOG = K.CONSTRAINT_CATALOG
+AND C.CONSTRAINT_SCHEMA = K.CONSTRAINT_SCHEMA
+AND C.CONSTRAINT_NAME = K.CONSTRAINT_NAME
+WHERE C.CONSTRAINT_TYPE = 'UNIQUE'
+AND K.TABLE_NAME = 'Users'
+AND K.COLUMN_NAME = 'Phone';
+
+-- Nếu không tìm thấy bằng cách trên (do tên ngẫu nhiên), dùng cách query sys.indexes
+SELECT TOP 1 @ConstraintName = i.name
+FROM sys.indexes i
+JOIN sys.index_columns ic ON i.object_id = ic.object_id AND i.index_id = ic.index_id
+JOIN sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id
+WHERE i.is_unique_constraint = 1
+AND OBJECT_NAME(i.object_id) = 'Users'
+AND c.name = 'Phone';
+
+-- 2. Thực hiện xóa nếu tìm thấy
+IF @ConstraintName IS NOT NULL
+BEGIN
+    DECLARE @SQL NVARCHAR(MAX);
+    SET @SQL = 'ALTER TABLE Users DROP CONSTRAINT ' + @ConstraintName;
+    EXEC(@SQL);
+    PRINT N'Đã xóa thành công ràng buộc: ' + @ConstraintName;
+END
+ELSE
+BEGIN
+    PRINT N'Không tìm thấy ràng buộc Unique nào trên cột Phone (hoặc đã xóa rồi).';
 END
 GO

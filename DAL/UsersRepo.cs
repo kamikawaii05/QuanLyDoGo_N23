@@ -2,6 +2,7 @@
 using FurnitureManagement.DTO;
 using System;
 using System.Data;
+using System.Data.Common;
 using System.Data.SqlClient;
 
 namespace FurnitureManagement.DAL
@@ -12,7 +13,12 @@ namespace FurnitureManagement.DAL
 
         public Users GetByEmail(string email)
         {
-            string q = "SELECT * FROM Users WHERE Email = @Email";
+            string q = @"SELECT 
+                    u.*, 
+                    r.RoleName 
+                 FROM Users u
+                 LEFT JOIN Roles r ON u.RoleID = r.RoleID
+                 WHERE u.Email = @Email";
             SqlParameter[] sqlParameters = { new SqlParameter("@Email", email) };
 
             try
@@ -30,12 +36,31 @@ namespace FurnitureManagement.DAL
                 user.RoleID = row["RoleID"] == DBNull.Value ? 0 : (int)row["RoleID"];
                 user.PasswordHash = row["PasswordHash"] == DBNull.Value ? null : (byte[])row["PasswordHash"];
                 user.LastLogin = row["LastLogin"] == DBNull.Value ? (DateTime?)null : (DateTime?)row["LastLogin"];
+                user.RoleName = row["RoleName"] == DBNull.Value ? "" : row["RoleName"].ToString();
 
                 return user;
             }
             catch (Exception ex)
             {
                 throw new Exception($"Error in GetByEmail: {ex.Message}", ex);
+            }
+        }
+
+        public bool createPassword(string email)
+        {
+            string q = "select Email, createAt from Users where Email = @Email";
+            SqlParameter[] sqlParameters = { 
+                new SqlParameter("@Email", email),
+                new SqlParameter("@createAt", DateTime.Now)
+            };
+            try
+            {
+                int rowsAffected = data.executeNonQuery(q, sqlParameters);
+                return rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error: {ex.Message}");
             }
         }
 
@@ -59,33 +84,42 @@ namespace FurnitureManagement.DAL
             }
         }
 
-        
 
-        public bool InsertUser(Users user)
+
+        public bool InsertUser(Users u)
         {
             string q = @"INSERT INTO Users 
-                         (FullName, Email, PasswordHash, Phone, RoleID, IsFirstLogin) 
-                         VALUES 
-                         (@FullName, @Email, @PasswordHash, @Phone, @RoleID, @IsFirstLogin)";
+                 (FullName, Email, PasswordHash, Phone, Avatar, RoleID, IsActive, IsLocked, CreatedAt) 
+                 VALUES 
+                 (@FullName, @Email, @PasswordHash, @Phone, @Avatar, @RoleID, @IsActive, @IsLocked, @CreatedAt)";
 
-            SqlParameter[] p =
-            {
-                new SqlParameter("@FullName", user.FullName),
-                new SqlParameter("@Email", user.Email),
-                new SqlParameter("@PasswordHash", user.PasswordHash), 
-                new SqlParameter("@Phone", user.Phone),
-                new SqlParameter("@RoleID", user.RoleID),
-                new SqlParameter("@IsFirstLogin", 1)
+            SqlParameter[] parameters = {
+                new SqlParameter("@FullName", u.FullName),
+                new SqlParameter("@Email", u.Email),
+                new SqlParameter("@PasswordHash", u.PasswordHash),
+                new SqlParameter("@Phone", string.IsNullOrEmpty(u.Phone) ? (object)DBNull.Value : u.Phone),
+                new SqlParameter("@Avatar", string.IsNullOrEmpty(u.Avatar) ? (object)DBNull.Value : u.Avatar),
+                new SqlParameter("@RoleID", u.RoleID),
+                new SqlParameter("@IsActive", u.IsActive),
+                new SqlParameter("@IsLocked", u.IsLocked),
+                new SqlParameter("@CreatedAt", u.CreatedAt)
             };
 
             try
             {
-                int rowsAffected = data.executeNonQuery(q, p);
-                return rowsAffected > 0;
+                return data.executeNonQuery(q, parameters) > 0;
             }
-            catch (Exception ex)
+            catch (System.Exception ex)
             {
-                throw new Exception(ex.Message, ex);
+                if (ex.Message.Contains("UNIQUE KEY constraint") && ex.Message.Contains("Email"))
+                {
+                    throw new System.Exception("Email này đã tồn tại trong hệ thống!");
+                }
+                if (ex.Message.Contains("UNIQUE KEY constraint") && ex.Message.Contains("Phone"))
+                {
+                    throw new System.Exception("Số điện thoại này đã tồn tại!");
+                }
+                throw new System.Exception("Error: " + ex.Message);
             }
         }
         public bool EmailExists(string email)
@@ -102,17 +136,29 @@ namespace FurnitureManagement.DAL
             SqlParameter[] p = { new SqlParameter("@Email", email) };
             data.executeNonQuery(q, p);
         }
-        public DataTable getAllUsers()
+        public DataTable GetAllUsers()
         {
-            string q = "select * from Users";
-            try
-            {
-                return data.executeQuery(q);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception($"Error in getAllUsers: {ex.Message}");
-            }
+            string q = @"SELECT 
+                    u.UserID, 
+                    u.FullName, 
+                    u.Email, 
+                    u.Phone, 
+                    u.CreatedAt, 
+                    u.RoleID,
+                    r.RoleName,
+                    u.IsActive, 
+                    u.IsLocked,
+                    CASE 
+                        WHEN u.IsLocked = 1 THEN 'Locked'     
+                        WHEN u.IsActive = 1 THEN 'Active'   
+                        ELSE 'Inactive'                       
+                    END AS Status
+
+                 FROM Users u
+                 LEFT JOIN Roles r ON u.RoleID = r.RoleID
+                 ORDER BY u.CreatedAt DESC"; 
+
+            return data.executeQuery(q);
         }
 
         public bool UpdateUser(Users user)
@@ -125,7 +171,7 @@ namespace FurnitureManagement.DAL
             SqlParameter[] sqlParameters =
             {
                 new SqlParameter("@FullName", user.FullName),
-                new SqlParameter("@Phone", user.Phone),
+                new SqlParameter("@Phone", string.IsNullOrEmpty(user.Phone) ? (object)DBNull.Value : user.Phone),       
                 new SqlParameter("@RoleID", user.RoleID),
                 new SqlParameter("@UserID", user.UserID)
             };
@@ -157,6 +203,7 @@ namespace FurnitureManagement.DAL
         }
 
 
+
         public bool UserRole(string role)
         {
             string q = "select RoleID from Roles where RoleName = @RoleName";
@@ -183,8 +230,32 @@ namespace FurnitureManagement.DAL
             int r = data.executeNonQuery(q, p);
             return r > 0;
         }
+        public bool UpdateLockStatus(string userID, bool newStatus)
+        {
+            string q = "UPDATE Users SET IsLocked = @IsLocked WHERE UserID = @UserID";
+            SqlParameter[] param = {
+                new SqlParameter("@IsLocked", newStatus),
+                new SqlParameter("@UserID", userID)
+            };
 
+            try
+            {
+                return data.executeNonQuery(q, param) > 0;
+            }
+            catch { return false; }
+        }
 
-        
+        public bool IsUserLocked(string email)
+        {
+            string q = "SELECT IsLocked FROM Users WHERE Email = @Email";
+            SqlParameter[] param = { new SqlParameter("@Email", email) };
+
+            DataTable dt = data.executeQuery(q, param);
+            if (dt.Rows.Count > 0)
+            {
+                return Convert.ToBoolean(dt.Rows[0]["IsLocked"]);
+            }
+            return false;
+        }
     }
 }

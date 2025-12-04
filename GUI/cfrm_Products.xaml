@@ -119,7 +119,7 @@
 
             <Button Grid.Column="2" Content="Search" Width="90" Height="40" Style="{StaticResource PrimaryButton}" Click="btnSearch_Click"/>
 
-            <Button Grid.Column="4" Content="+ New Product" Width="100" Height="40" Style="{StaticResource PrimaryButton}" Click="Button_Click"/>
+            <Button Grid.Column="4" x:Name="add"  Content="+ New Product" Width="100" Height="40" Style="{StaticResource PrimaryButton}" Click="Button_Click"/>
         </Grid>
 
         <Border Grid.Row="2" Background="White" CornerRadius="8" BorderBrush="#EEE" BorderThickness="1" Padding="0,10">

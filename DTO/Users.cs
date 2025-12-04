@@ -9,7 +9,6 @@ namespace FurnitureManagement.DTO
         public string FullName { get; set; }
         public string Email { get; set; }
         public byte[] PasswordHash { get; set; }
-        public byte[] Salt { get; set; } 
         public string Phone { get; set; }
         public string Avatar { get; set; }
         public int RoleID { get; set; }

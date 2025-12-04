@@ -150,21 +150,16 @@
                     </StackPanel>
                 </Button>
 
-                <Button Style="{StaticResource sibarButtonStyle}" Click="ReportsButton_Click">
+                <Button x:Name="report" Style="{StaticResource sibarButtonStyle}" Click="ReportsButton_Click">
                     <StackPanel Orientation="Horizontal">
                         <fa:IconImage Icon="ChartColumn" Style="{StaticResource menuIcon}"/>
                         <TextBlock Text="Reports" Style="{StaticResource menuText}"/>
                     </StackPanel>
                 </Button>
 
-                <Button Style="{StaticResource sibarButtonStyle}" Click="EmailLogsButton_Click">
-                    <StackPanel Orientation="Horizontal">
-                        <fa:IconImage Icon="Envelope" Style="{StaticResource menuIcon}"/>
-                        <TextBlock Text="Email logs" Style="{StaticResource menuText}"/>
-                    </StackPanel>
-                </Button>
+                
 
-                <Button Style="{StaticResource sibarButtonStyle}" Click="UsersButton_Click">
+                <Button x:Name="user" Style="{StaticResource sibarButtonStyle}" Click="UsersButton_Click">
                     <StackPanel Orientation="Horizontal">
                         <fa:IconImage Icon="UserCog" Style="{StaticResource menuIcon}"/>
                         <TextBlock Text="Users" Style="{StaticResource menuText}"/>

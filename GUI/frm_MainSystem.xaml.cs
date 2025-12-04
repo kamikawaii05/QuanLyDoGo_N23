@@ -1,4 +1,5 @@
 ﻿using BLL;
+using FurnitureManagement.DTO;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -8,6 +9,7 @@ namespace FurnitureManagement
     {
         public NavigationManager _navigationManager { get; set; }
         private readonly AccountService _account;
+        private Users u;
         public frm_MainSystem(string email)
         {
             InitializeComponent();
@@ -16,8 +18,30 @@ namespace FurnitureManagement
             _navigationManager.NavigateTo<cfrm_Homepage>("Homepage");
             string username = _account.createUsernameByEmail(email);
             _navigationManager.setUsername(username);
+            if (email == "admin@gmail.com")
+            {
+                u = new Users();
+                u.UserID = "ADMIN_HARDCODE";
+                u.FullName = "System";
+                u.Email = email;
+                u.RoleID = 1; 
+            }
+            else
+            {
+                u = _account.getUserByEmail(email);
+            }
+            ApplyAuthorization();
 
+        }
 
+        private void ApplyAuthorization()
+        {
+            if (u == null) return;
+            if (u.RoleID == 2)
+            {
+                user.Visibility = Visibility.Collapsed;   
+                report.Visibility = Visibility.Collapsed; 
+            }
         }
 
         private void HamburgerButton_Click(object sender, RoutedEventArgs e)
@@ -49,7 +73,10 @@ namespace FurnitureManagement
 
         private void ProductsButton_Click(object sender, RoutedEventArgs e)
         {
-            _navigationManager.NavigateTo<cfrm_Products>("Products");
+            var productScreen = new cfrm_Products(u.RoleID);
+            MainContentArea.Children.Clear();
+            MainContentArea.Children.Add(productScreen);
+            PageTitle.Text = "Products";
         }
 
         private void CustomersButton_Click(object sender, RoutedEventArgs e)
@@ -62,14 +89,10 @@ namespace FurnitureManagement
             _navigationManager.NavigateTo<cfrm_Report>("Report");
         }
 
-        private void EmailLogsButton_Click(object sender, RoutedEventArgs e)
-        {
-            // _navigationManager.NavigateTo<cfrm_EmailLogs>("Email logs");
-        }
 
         private void UsersButton_Click(object sender, RoutedEventArgs e)
         {
-            // _navigationManager.NavigateTo<cfrm_Users>("Users");
+            _navigationManager.NavigateTo<cfrm_Users>("Users");
         }
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
@@ -77,8 +100,11 @@ namespace FurnitureManagement
         }
         private void profileButton_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("chuc nang dang duoc phat trien");
-            //_navigationManager.NavigateTo<cfrm_profile>("Profile");
+            var profilePage = new cfrm_profile(u.Email);
+
+            MainContentArea.Children.Clear();
+            MainContentArea.Children.Add(profilePage);
+            PageTitle.Text = "My Profile";
         }
     }
 }

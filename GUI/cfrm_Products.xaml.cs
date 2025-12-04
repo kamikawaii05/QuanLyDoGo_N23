@@ -11,11 +11,23 @@ namespace FurnitureManagement
     {
         private ProductService _prodService = new ProductService();
 
-        public cfrm_Products()
+        public cfrm_Products(int roleID)
         {
             InitializeComponent();
-            
+
             LoadData();
+            if (roleID == 2)
+            {
+                foreach (var col in ProductDataGrid.Columns)
+                {
+                    if (col.Header.ToString() == "Actions")
+                    {
+                        col.Visibility = Visibility.Collapsed;
+                        break;
+                    }
+                }
+                add.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void LoadData()
