@@ -8,8 +8,8 @@ namespace FurnitureManagement.DTO
         public DateTime Date { get; set; }
         public string CustomerName { get; set; }
         public string StaffName { get; set; }
-        public long Amount { get; set; } // Tổng tiền hóa đơn
-        public long Profit { get; set; } // Lợi nhuận tính toán
+        public long Amount { get; set; }
+        public long Profit { get; set; }
     }
 
     public class DashboardStats

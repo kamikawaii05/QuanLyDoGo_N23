@@ -13,9 +13,9 @@ namespace DTO
         public string CustomerID { get; set; }
         public string EmployeeID { get; set; }
 
-        public DateTime SaleDate { get; set; } = DateTime.Now; // Mặc định là thời điểm hiện tại
+        public DateTime SaleDate { get; set; } = DateTime.Now; 
 
-        public string Status { get; set; } = "Paid"; // Mặc định là Paid
+        public string Status { get; set; } = "Paid"; 
 
         public long TotalAmount { get; set; }
 

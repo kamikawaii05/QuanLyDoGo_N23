@@ -4,7 +4,6 @@ namespace FurnitureManagement.DTO
 {
     public class Invoices
     {
-        // --- 1. THUỘC TÍNH GỐC (Database) ---
         public string InvoiceID { get; set; }
         public string SaleID { get; set; }
         public string CustomerID { get; set; }
@@ -19,7 +18,6 @@ namespace FurnitureManagement.DTO
         public string Status { get; set; }
 
 
-        // --- 2. THUỘC TÍNH HIỂN THỊ (JOIN từ bảng khác) ---
         public string CustomerName { get; set; }      
         public string EmployeeName { get; set; }       
 
@@ -28,7 +26,6 @@ namespace FurnitureManagement.DTO
         public string CustomerAddress { get; set; }
 
 
-        // --- 3. Tiện ích ---
         public string AmountFormatted => string.Format("{0:N0}đ", TotalAmount);
     }
 }

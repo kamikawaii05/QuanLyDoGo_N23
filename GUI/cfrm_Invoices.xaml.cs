@@ -25,7 +25,6 @@
             {
                 try
                 {
-                    // Load dữ liệu ban đầu
                     var listInvoices = inS.GetAllInvoices();
                     _view = CollectionViewSource.GetDefaultView(listInvoices);
                     InvoiceGrid.ItemsSource = _view;
@@ -128,7 +127,6 @@
 
                 if (invoice != null)
                 {
-                    // 2. Lấy ID Hóa đơn
                     string invoiceID = invoice.InvoiceID;
 
                     frm_MainSystem mainSystem = null;

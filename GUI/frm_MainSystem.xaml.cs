@@ -75,10 +75,9 @@ namespace FurnitureManagement
 
         private void DashboardButton_Click(object sender, RoutedEventArgs e)
         {
-            int roleId = (u != null) ? u.RoleID : 0;
-            MainContentArea.Children.Clear();
-            MainContentArea.Children.Add(new cfrm_Homepage(roleId));
-            PageTitle.Text = "Dashboard";
+            OpenHomepage();
+
+
         }
 
         private void NewSaleButton_Click(object sender, RoutedEventArgs e)
