@@ -54,8 +54,12 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CartItem.cs" />
     <Compile Include="Categories.cs" />
     <Compile Include="Customers.cs" />
+    <Compile Include="InvoiceDetail.cs" />
+    <Compile Include="InvoiceItem.cs" />
+    <Compile Include="Invoices.cs" />
     <Compile Include="Products.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
@@ -70,8 +74,12 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="ReportItem.cs" />
     <Compile Include="Role.cs" />
+    <Compile Include="SaleDetails.cs" />
+    <Compile Include="Sales.cs" />
     <Compile Include="Users.cs" />
+    <Compile Include="UserSession.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

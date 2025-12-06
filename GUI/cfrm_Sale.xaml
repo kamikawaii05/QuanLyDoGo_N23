@@ -3,391 +3,226 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:FurnitureManagement"
              xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
              mc:Ignorable="d" 
              d:DesignHeight="632" d:DesignWidth="723"
-             Background="#FFACBDAA">
+             Background="#F4F7FC">
 
     <UserControl.Resources>
-        <!-- Style cho tiêu đề (VD: New Sale, Checkout) -->
-        <Style x:Key="SectionTitle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="16"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="#1E2D4C"/>
-            <Setter Property="Margin" Value="0,0,0,10"/>
-        </Style>
+        <SolidColorBrush x:Key="PrimaryColor" Color="#3C8DBC"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#00A65A"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#E0E0E0"/>
 
-        <!-- Style cho nhãn (VD: Barcode Scanner) -->
-        <Style x:Key="FormLabel" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12"/>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="#555"/>
-            <Setter Property="Margin" Value="0,10,0,5"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
         </Style>
 
-        <!-- Style cho TextBox chung -->
-        <Style x:Key="FormTextBox" TargetType="TextBox">
-            <Setter Property="Height" Value="35"/>
-            <Setter Property="FontSize" Value="14" />
+        <Style x:Key="InputBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="Padding" Value="10,0"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="BorderBrush" Value="#DDD"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
             <Setter Property="BorderThickness" Value="1"/>
-        </Style>
-
-        <!-- === STYLE COMBOBOX ĐẦY ĐỦ (ĐÃ SỬA LỖI) === -->
-        <!-- Bạn phải dùng Style phức tạp này để có NỀN TRẮNG và BO GÓC -->
-        <Style x:Key="FormComboBox" TargetType="ComboBox">
-            <Setter Property="Height" Value="35"/>
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="Padding" Value="10,0"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Foreground" Value="#1E2D4C"/>
-            <Setter Property="BorderBrush" Value="#AAA"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ComboBox}">
-                        <Grid x:Name="MainGrid">
-                            <!-- Đây là Border cho NỀN TRẮNG và BO GÓC -->
-                            <Border x:Name="templateBorder" BorderThickness="{TemplateBinding BorderThickness}"
-                                    BorderBrush="{TemplateBinding BorderBrush}" 
-                                    CornerRadius="5" 
-                                    Background="White">
-                            </Border>
-
-                            <!-- Nút mũi tên -->
-                            <ToggleButton x:Name="toggleButton"
-                                          Grid.Column="2" 
-                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                          Background="Transparent" 
-                                          BorderThickness="0"
-                                          HorizontalAlignment="Right" 
-                                          Margin="5,0"
-                                          Width="20">
-                                <Path x:Name="Arrow"
-                                      Data="M 0 0 L 4 4 L 8 0 Z"
-                                      Fill="#555" 
-                                      HorizontalAlignment="Center" 
-                                      VerticalAlignment="Center" />
-                            </ToggleButton>
-
-                            <!-- Nội dung (chữ) đang được chọn -->
-                            <ContentPresenter x:Name="ContentSite"
-                                              IsHitTestVisible="False"
-                                              Margin="{TemplateBinding Padding}"
-                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                              Content="{TemplateBinding SelectionBoxItem}"
-                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
-                            <!-- SỬA LỖI: Xóa dòng 83 (ContentTemplateSelector) gây lỗi XAML Designer -->
-                            <!-- ContentTemplateSelector="{TemplateBinding SelectionBoxItemTemplateSelector}"/> -->
-
-                            <!-- Cửa sổ Pop-up thả xuống -->
-                            <Popup x:Name="PART_Popup" AllowsTransparency="true" Placement="Bottom"
-                                   IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="false"
-                                   PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
-                                <Border x:Name="DropDownBorder"
-                                        Background="White" 
-                                        BorderBrush="#EEE"
-                                        BorderThickness="1"
-                                        CornerRadius="3">
-                                    <ScrollViewer x:Name="DropDownScrollViewer" Margin="0" Style="{DynamicResource {ComponentResourceKey ResourceId=ComboBoxScrollViewer, TypeInTargetAssembly={x:Type ComboBox}}}">
-                                        <Grid RenderOptions.ClearTypeHint="Enabled">
-                                            <Canvas HorizontalAlignment="Left" Height="0" VerticalAlignment="Top" Width="0">
-                                                <Rectangle x:Name="OpaqueRect" Height="{Binding ActualHeight, ElementName=DropDownBorder}" Width="{Binding ActualWidth, ElementName=DropDownBorder}" Fill="{Binding Background, ElementName=DropDownBorder}" />
-                                            </Canvas>
-                                            <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                        </Grid>
-                                    </ScrollViewer>
-                                </Border>
-                            </Popup>
-                        </Grid>
-
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter TargetName="templateBorder" Property="BorderBrush" Value="#007BFF" />
-                            </Trigger>
-                            <Trigger Property="IsDropDownOpen" Value="true">
-                                <Setter TargetName="templateBorder" Property="BorderBrush" Value="#007BFF" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Style cho CÁC MỤC trong ComboBox (bắt buộc) -->
-        <Style TargetType="{x:Type ComboBoxItem}">
-            <Setter Property="SnapsToDevicePixels" Value="true"/>
-            <Setter Property="Padding" Value="10,5"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Height" Value="35"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ComboBoxItem}">
-                        <Border x:Name="Bd"
-                                Background="Transparent"
-                                BorderBrush="Transparent"
-                                BorderThickness="0"
-                                Padding="{TemplateBinding Padding}"
-                                SnapsToDevicePixels="true">
-                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter TargetName="Bd" Property="Background" Value="#F0F0F0"/>
-                                <Setter TargetName="Bd" Property="TextElement.Foreground" Value="#1E2D4C"/>
-                            </Trigger>
-                            <Trigger Property="IsSelected" Value="true">
-                                <Setter TargetName="Bd" Property="Background" Value="#E6F4FF"/>
-                                <Setter TargetName="Bd" Property="TextElement.Foreground" Value="#FF879AC0"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="Foreground" Value="#888888"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <!-- === KẾT THÚC STYLE COMBOBOX === -->
-
-
-        <!-- Style cho Nút "Add to Cart" (Màu xanh lá) -->
-        <Style x:Key="AddToCartButton" TargetType="Button">
-            <Setter Property="Background" Value="#ACBDAA"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <!-- THÊM: Template để bo góc -->
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="buttonBorder"
-                                CornerRadius="5"
-                                Background="{TemplateBinding Background}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                BorderBrush="{TemplateBinding BorderBrush}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <!-- THÊM: Trigger để đổi màu khi di chuột -->
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <!-- Màu tối hơn một chút khi di chuột -->
-                    <Setter Property="Background" Value="#8F9E8B"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
-        <!-- Style cho Nút "Complete Sale" (Màu xanh dương) -->
-        <Style x:Key="CompleteSaleButton" TargetType="Button">
-            <Setter Property="Background" Value="#1E2D4C"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Height" Value="45"/>
-            <Setter Property="FontSize" Value="16"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <!-- THÊM: Template để bo góc -->
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="buttonBorder"
-                                CornerRadius="5"
-                                Background="{TemplateBinding Background}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                BorderBrush="{TemplateBinding BorderBrush}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <!-- THÊM: Trigger để đổi màu khi di chuột -->
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <!-- Màu sáng hơn một chút khi di chuột -->
-                    <Setter Property="Background" Value="#34495E"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
-        <!-- Style cho Border trắng bao bọc -->
-        <Style x:Key="MainBorder" TargetType="Border">
             <Setter Property="Background" Value="White"/>
-            <Setter Property="CornerRadius" Value="5"/>
-            <Setter Property="Padding" Value="20"/>
-            <Setter Property="BorderBrush" Value="#EEE"/>
-            <Setter Property="BorderThickness" Value="1" />
-        </Style>
-
-        <!-- === THÊM: STYLE CHO DATAGRID === -->
-
-        <!-- Style cho tiêu đề cột (Header) -->
-        <Style x:Key="DataGridHeaderStyle" TargetType="{x:Type DataGridColumnHeader}">
-            <!-- SỬA LẠI: Dùng màu theme (màu kem của sidebar) -->
-            <Setter Property="Background" Value="#FFF6F2DD"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <!-- SỬA LẠI: Dùng màu theme (màu chữ đậm) -->
-            <Setter Property="Foreground" Value="#1E2D4C"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Padding" Value="10,15"/>
-            <Setter Property="BorderThickness" Value="0,0,0,1"/>
-            <!-- SỬA LẠI: Viền đậm hơn -->
-            <Setter Property="BorderBrush" Value="#E0DBCF"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
-        </Style>
-
-        <!-- Style cho các ô (Cell) -->
-        <Style x:Key="DataGridCellStyle" TargetType="{x:Type DataGridCell}">
-            <Setter Property="Padding" Value="10,10"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Foreground" Value="#555"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type DataGridCell}">
-                        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
-                            <ContentPresenter VerticalAlignment="Center" />
+                    <ControlTemplate TargetType="TextBox">
+                        <Border CornerRadius="4" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
 
-        <!-- Style cho các hàng (Row) -->
-        <Style x:Key="DataGridRowStyle" TargetType="{x:Type DataGridRow}">
-            <!-- SỬA LẠI: Nền hàng là Transparent để thấy nền DataGrid -->
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0,0,0,1"/>
-            <!-- SỬA LẠI: Dùng màu theme (xanh nhạt) cho viền hàng -->
-            <Setter Property="BorderBrush" Value="#E8EFE7"/>
-            <Setter Property="Foreground" Value="#333"/>
-            <Style.Triggers>
-                <!-- Đổi màu nền khi di chuột qua -->
-                <Trigger Property="IsMouseOver" Value="True">
-                    <!-- SỬA LẠI: Dùng màu theme (xanh nhạt) -->
-                    <Setter Property="Background" Value="#E8EFE7"/>
-                </Trigger>
-            </Style.Triggers>
+        <Style x:Key="BtnPrimary" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="4" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
-        <!-- Style DataGrid tổng thể (Áp dụng các style con ở trên) -->
-        <Style TargetType="{x:Type DataGrid}">
-            <!-- SỬA LẠI: Dùng màu theme (trắng-xanh) làm nền -->
-            <Setter Property="Background" Value="#FAFCF9"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="#E8EFE7"/>
-            <Setter Property="VerticalGridLinesBrush" Value="#E8EFE7"/>
-            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-            <!-- Chỉ hiện đường kẻ ngang -->
-            <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}"/>
-            <Setter Property="ColumnHeaderStyle" Value="{StaticResource DataGridHeaderStyle}"/>
-            <Setter Property="CellStyle" Value="{StaticResource DataGridCellStyle}"/>
-            <Setter Property="CanUserAddRows" Value="False"/>
-            <Setter Property="CanUserDeleteRows" Value="False"/>
-            <Setter Property="CanUserResizeRows" Value="False"/>
-            <Setter Property="CanUserResizeColumns" Value="True"/>
-            <Setter Property="CanUserSortColumns" Value="True"/>
+        <Style x:Key="BtnSuccess" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
+            <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="FontSize" Value="16"/>
         </Style>
-        <!-- === KẾT THÚC STYLE DATAGRID === -->
 
     </UserControl.Resources>
 
     <Grid Margin="20">
         <Grid.ColumnDefinitions>
-            <!-- Cột trái cho bán hàng (rộng 2*) -->
-            <ColumnDefinition Width="2*"/>
-            <!-- Cột phải cho thanh toán (rộng 1*) -->
+            <ColumnDefinition Width="2.5*"/>
+            <ColumnDefinition Width="20"/>
             <ColumnDefinition Width="1*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- === CỘT TRÁI: BÁN HÀNG === -->
-        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-            <!-- Khu vực nhập liệu (Scanner, Product, Add) -->
-            <Border Style="{StaticResource MainBorder}">
+            <Border Grid.Row="0" Background="White" CornerRadius="5" BorderBrush="{StaticResource BorderColor}" BorderThickness="1" Padding="20">
                 <StackPanel>
-                    <TextBlock Style="{StaticResource SectionTitle}" Text="New Sale"/>
+                    <TextBlock Text="Add Product to Sale" FontSize="18" FontWeight="Bold" Foreground="#333" Margin="0,0,0,15"/>
 
-                    <!-- Barcode -->
-                    <TextBlock Style="{StaticResource FormLabel}" Text="Barcode Scanner"/>
-                    <TextBox Style="{StaticResource FormTextBox}" Foreground="#DDD" Text="Scan barcode..."/>
-
-                    <!-- Form chọn sản phẩm -->
-                    <Grid Margin="0,10,0,0">
+                    <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="1*"/>
-                            <ColumnDefinition Width="1*"/>
-                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="7.571"/>
+                            <ColumnDefinition Width="0"/>
+                            <ColumnDefinition Width="82"/>
+                            <ColumnDefinition Width="53"/>
+                            <ColumnDefinition Width="52"/>
+                            <ColumnDefinition Width="Auto" MinWidth="63"/>
                         </Grid.ColumnDefinitions>
 
-                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                            <TextBlock Style="{StaticResource FormLabel}" Text="Select Product"/>
-                            <ComboBox Style="{StaticResource FormComboBox}"/>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Product Search" Style="{StaticResource LabelStyle}"/>
+
+                            <Grid>
+                                <TextBox x:Name="txtProductSearch" 
+                 Height="38" 
+                 Style="{StaticResource InputBoxStyle}" 
+                 TextChanged="txtProductSearch_TextChanged"
+                 PreviewKeyDown="txtProductSearch_PreviewKeyDown"
+                 ToolTip="Gõ tên hoặc mã vạch..."/>
+
+                                <Popup x:Name="popupSearch" 
+               PlacementTarget="{Binding ElementName=txtProductSearch}" 
+               Placement="Bottom" 
+               StaysOpen="False"
+               AllowsTransparency="True" 
+               PopupAnimation="Slide">
+
+                                    <Border Background="White" BorderBrush="#3C8DBC" BorderThickness="1" CornerRadius="0,0,4,4" Width="{Binding ElementName=txtProductSearch, Path=ActualWidth}" MaxHeight="250">
+                                        <Border.Effect>
+                                            <DropShadowEffect ShadowDepth="2" BlurRadius="5" Opacity="0.2"/>
+                                        </Border.Effect>
+
+                                        <ListBox x:Name="lbSuggestions" 
+                         BorderThickness="0" 
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="lbSuggestions_SelectionChanged">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,5">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+
+                                                        <StackPanel Grid.Column="0">
+                                                            <TextBlock Text="{Binding ProductName}" FontWeight="SemiBold" Foreground="#333" FontSize="14"/>
+                                                            <TextBlock Text="{Binding ID}" Foreground="#777" FontSize="11" FontStyle="Italic"/>
+                                                        </StackPanel>
+
+                                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" Margin="15,0,0,0">
+                                                            <TextBlock Text="{Binding SalePrice, StringFormat={}{0:N0} đ}" Foreground="#00A65A" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                                            <TextBlock Text="{Binding StockQty, StringFormat=Stock: {0}}" Foreground="#555" FontSize="11" HorizontalAlignment="Right"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </Border>
+                                </Popup>
+                            </Grid>
                         </StackPanel>
 
-                        <StackPanel Grid.Column="1" Margin="5,0,5,0">
-                            <TextBlock Style="{StaticResource FormLabel}" Text="Price"/>
-                            <TextBox Style="{StaticResource FormTextBox}" Text="0" IsReadOnly="True"/>
+                        <StackPanel Grid.Column="2" Grid.ColumnSpan="2" Margin="0,0,15,0">
+                            <TextBlock Text="Quantity" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="txtQuantity" Text="0" Style="{StaticResource InputBoxStyle}" />
                         </StackPanel>
 
-                        <StackPanel Grid.Column="2" Margin="5,0,5,0">
-                            <TextBlock Style="{StaticResource FormLabel}" Text="Quantity"/>
-                            <TextBox Style="{StaticResource FormTextBox}" Text="1"/>
+                        <StackPanel Grid.Column="4" Grid.ColumnSpan="2" Margin="0,0,15,0">
+                            <TextBlock Text="Price" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="txtPrice" Text="0" IsReadOnly="True" Style="{StaticResource InputBoxStyle}" Background="#F9F9F9"/>
                         </StackPanel>
 
-                        <StackPanel Grid.Column="3" Margin="10,0,0,0">
-                            <TextBlock Style="{StaticResource FormLabel}" Text="Stock"/>
-                            <TextBox Style="{StaticResource FormTextBox}" Text="0" IsReadOnly="True"/>
-                        </StackPanel>
+                        <Button Grid.Column="6" Style="{StaticResource BtnPrimary}" VerticalAlignment="Top" Click="btnAdd_Click" Height="38" Margin="0,22,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <fa:IconImage Icon="Plus" Foreground="White" Width="14" Height="14" Margin="0,0,8,0"/>
+                                <TextBlock Text="Add"/>
+                            </StackPanel>
+                        </Button>
                     </Grid>
-
-                    <!-- Nút Add to Cart -->
-                    <Button Style="{StaticResource AddToCartButton}" Margin="0,20,0,0">
-                        <StackPanel Orientation="Horizontal">
-                            <fa:IconImage Icon="CartPlus" Margin="0,0,10,0" Width="16" Height="16" Foreground="White"/>
-                            <TextBlock Text="Add to Cart"/>
-                        </StackPanel>
-                    </Button>
                 </StackPanel>
             </Border>
 
-            <!-- Khu vực Giỏ hàng (Cart Items) -->
-            <Border Style="{StaticResource MainBorder}" Margin="0,20,0,0">
-                <StackPanel>
-                    <!-- Tiêu đề giỏ hàng -->
-                    <Grid Margin="0,0,0,10">
-                        <TextBlock Style="{StaticResource SectionTitle}" HorizontalAlignment="Left">
-                            <fa:IconImage Icon="ShoppingCart" Margin="0,0,10,0" Width="16" Height="16" Foreground="#555"/>
-                            <Run Text="Cart Items"/>
-                        </TextBlock>
-                        <Button HorizontalAlignment="Right" Content="Clear Cart" Background="Transparent" Foreground="Red" FontWeight="Bold" BorderThickness="0" Cursor="Hand"/>
-                    </Grid>
+            <Border Grid.Row="2" Background="White" CornerRadius="5" BorderBrush="{StaticResource BorderColor}" BorderThickness="1" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                    <!-- Bảng giỏ hàng -->
-                    <!-- SỬA LẠI: Xóa Height="250" và IsReadOnly="True" (đã set trong Style) -->
-                    <!-- Áp dụng Style tự động (vì có TargetType) -->
-                    <DataGrid AutoGenerateColumns="False" VerticalScrollBarVisibility="Auto">
+                    <Border Grid.Row="0" BorderBrush="{StaticResource BorderColor}" BorderThickness="0,0,0,1" Padding="20,15" Background="#FAFAFA" CornerRadius="5,5,0,0">
+                        <Grid>
+                            <TextBlock Text="Shopping Cart" FontSize="16" FontWeight="Bold" Foreground="#333" VerticalAlignment="Center"/>
+                            <Button HorizontalAlignment="Right" Content="Clear All" Background="Transparent" Foreground="#E74C3C" BorderThickness="0" Cursor="Hand" />
+                        </Grid>
+                    </Border>
+
+                    <DataGrid x:Name="dgCart" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False"
+                              BorderThickness="0" Background="White" HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EEE" RowHeight="45">
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding" Value="10"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                <Setter Property="BorderBrush" Value="#EEE"/>
+                            </Style>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="Padding" Value="10,0"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridCell">
+                                            <Border Padding="{TemplateBinding Padding}" Background="Transparent">
+                                                <ContentPresenter VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.Resources>
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Product" Binding="{Binding Product}" Width="1.3*"/>
-                            <DataGridTextColumn Header="Price" Binding="{Binding Price}" Width="1*"/>
-                            <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="1.1*"/>
-                            <DataGridTextColumn Header="Total" Binding="{Binding Total}" Width="1.1*"/>
-                            <!-- Thêm cột nút Xóa (nếu cần) -->
-                            <DataGridTemplateColumn Width="Auto">
+                            <DataGridTextColumn Header="Product Name" Binding="{Binding ProductName}" Width="3*"/>
+                            <DataGridTextColumn Header="Price" Binding="{Binding Price, StringFormat={}{0:N0}}" Width="1*"/>
+                            <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" Width="80"/>
+                            <DataGridTextColumn Header="Total" Binding="{Binding LineTotal, StringFormat={}{0:N0}}" Width="1.3*" FontWeight="Bold"/>
+                            <DataGridTemplateColumn Width="50">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Button Background="Transparent" Foreground="Red" BorderThickness="0" Cursor="Hand">
-                                            <fa:IconImage Icon="TimesCircle" Width="16" Height="16"/>
+                                        <Button Background="Transparent" BorderThickness="0" Cursor="Hand" Click="btnRemoveItem_Click" ToolTip="Remove" >
+                                            <fa:IconImage Icon="TrashAlt" Width="14" Height="14" Foreground="#E74C3C"/>
                                         </Button>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -395,73 +230,67 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <!-- Tổng cộng giỏ hàng -->
-                    <Grid Margin="0,15,10,0" HorizontalAlignment="Right" Width="250">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Subtotal:" Margin="5" HorizontalAlignment="Right" Foreground="#555"/>
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="14,873,000đ" Margin="5" HorizontalAlignment="Right" FontWeight="SemiBold"/>
-
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Discount:" Margin="5" HorizontalAlignment="Right" Foreground="#555"/>
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="0đ" Margin="5" HorizontalAlignment="Right" FontWeight="SemiBold"/>
-
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Total:" Margin="5" HorizontalAlignment="Right" FontSize="16" FontWeight="Bold"/>
-                        <TextBlock Grid.Row="2" Grid.Column="1" Text="14,873,000đ" Margin="5" HorizontalAlignment="Right" FontSize="16" FontWeight="Bold"/>
-                    </Grid>
-
-                </StackPanel>
+                    <Border Grid.Row="2" BorderBrush="{StaticResource BorderColor}" BorderThickness="0,1,0,0" Padding="20" Background="#FAFAFA" CornerRadius="0,0,5,5">
+                        <StackPanel HorizontalAlignment="Right" Width="250">
+                            <Grid Margin="0,0,0,5">
+                                <TextBlock Text="Subtotal:" Foreground="#777"/>
+                                <TextBlock x:Name="lblSubTotal" Text="0 đ" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,10">
+                                <TextBlock Text="Tax (0%):" Foreground="#777"/>
+                                <TextBlock Text="0 đ" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                            </Grid>
+                            <Separator Background="#DDD" Margin="0,0,0,10"/>
+                            <Grid>
+                                <TextBlock Text="Total:" FontSize="16" FontWeight="Bold" Foreground="#333"/>
+                                <TextBlock x:Name="lblTotal" Text="0 đ" HorizontalAlignment="Right" FontSize="18" FontWeight="Bold" Foreground="{StaticResource PrimaryColor}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </Border>
+        </Grid>
 
-        </StackPanel>
-
-        <!-- === CỘT PHẢI: THANH TOÁN === -->
-        <Border Grid.Column="1" Style="{StaticResource MainBorder}">
+        <Border Grid.Column="2" Background="White" CornerRadius="5" BorderBrush="{StaticResource BorderColor}" BorderThickness="1" Padding="20">
             <StackPanel>
-                <TextBlock Style="{StaticResource SectionTitle}">
-                     <fa:IconImage Icon="CreditCard" Margin="0,0,10,0" Width="16" Height="16" Foreground="#555"/>
-                     <Run Text="Checkout"/>
-                </TextBlock>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <fa:IconImage Icon="CreditCard" Width="20" Height="20" Foreground="{StaticResource PrimaryColor}" Margin="0,0,10,0"/>
+                    <TextBlock Text="Checkout Details" FontSize="18" FontWeight="Bold" Foreground="#333" VerticalAlignment="Center"/>
+                </StackPanel>
 
-                <!-- Customer -->
-                <TextBlock Style="{StaticResource FormLabel}" Text="Customer"/>
-                <!-- Sửa lại: Xóa hết các thuộc tính màu bị lỗi ở đây -->
-                <ComboBox Style="{StaticResource FormComboBox}" SelectionChanged="ComboBox_SelectionChanged"/>
-                <Button Content="+ New Customer" Background="Transparent" Foreground="#1A2D4E" BorderThickness="0" HorizontalAlignment="Left" Cursor="Hand" Margin="0,5,0,0"/>
+                <TextBlock Text="Customer" Style="{StaticResource LabelStyle}"/>
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Name="cbCustomer" Height="38" Padding="10,0" VerticalContentAlignment="Center" 
+                              DisplayMemberPath="FullName" SelectedValuePath="ID_An" SelectionChanged="cbCustomer_SelectionChanged"/>
+                    <Button Grid.Column="1" Width="38" Height="38" Margin="5,0,0,0" Background="#F0F0F0" BorderThickness="0"  ToolTip="New Customer" Click="btnNewCustomer_Click">
+                        <fa:IconImage Icon="UserPlus" Width="14" Height="14" Foreground="#555"/>
+                    </Button>
+                </Grid>
 
-                <!-- Notes -->
-                <TextBlock Style="{StaticResource FormLabel}" Text="Notes"/>
-                <TextBox Style="{StaticResource FormTextBox}" Height="80" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"/>
+                <TextBlock Text="Total Amount" Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="txtFinalTotal" Text="0" IsReadOnly="True" Style="{StaticResource InputBoxStyle}" Background="#F5F5F5" FontWeight="Bold" Foreground="{StaticResource PrimaryColor}" Margin="0,0,0,15"/>
 
-                <!-- Total Amount -->
-                <TextBlock Style="{StaticResource FormLabel}" Text="Total Amount"/>
-                <!-- SỬA LỖI: StaticSourced -> StaticResource -->
-                <TextBox Style="{StaticResource FormTextBox}" Text="14,873,000đ" IsReadOnly="True" Background="#EEE" FontWeight="Bold"/>
+                <TextBlock Text="Amount Paid" Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="txtAmountPaid" TextChanged="txtAmountPaid_TextChanged" Text="0" Style="{StaticResource InputBoxStyle}" Margin="0,0,0,15"/>
 
-                <!-- Amount Paid -->
-                <TextBlock Style="{StaticResource FormLabel}" Text="Amount Paid"/>
-                <TextBox Style="{StaticResource FormTextBox}" Text="15,000,000đ"/>
+                <TextBlock Text="Change" Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="txtChange" Text="0" IsReadOnly="True" Style="{StaticResource InputBoxStyle}" Background="#F5F5F5" FontWeight="Bold" Margin="0,0,0,15" />
 
-                <!-- Change -->
-                <TextBlock Style="{StaticResource FormLabel}" Text="Change"/>
-                <TextBox Style="{StaticResource FormTextBox}" Text="127,000đ" IsReadOnly="True" Background="#EEE" FontWeight="Bold"/>
+                <TextBlock Text="Note" Style="{StaticResource LabelStyle}"/>
+                <TextBox x:Name="txtNote" Height="80" TextWrapping="Wrap" VerticalContentAlignment="Top" Padding="10" Style="{StaticResource InputBoxStyle}" Margin="0,0,0,20"/>
 
-                <!-- Nút Thanh toán -->
-                <Button Style="{StaticResource CompleteSaleButton}" Margin="0,30,0,10">
-                    <StackPanel Orientation="Horizontal">
-                        <fa:IconImage Icon="CheckCircle" Foreground="White" Margin="0,0,10,0" Width="16" Height="16"/>
-                        <TextBlock Text="Complete Sale"/>
-                    </StackPanel>
+                <Button x:Name="btnCheckout" Style="{StaticResource BtnSuccess}" Content="Complete Sale" Click="btnCheckout_Click"/>
+                <Button Content="Cancel" Background="Transparent" Foreground="#999" Margin="0,10,0,0" Cursor="Hand" Click="btnCancel_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <TextBlock Text="{TemplateBinding Content}" HorizontalAlignment="Center" TextDecorations="Underline"/>
+                        </ControlTemplate>
+                    </Button.Template>
                 </Button>
-
-                <Button Content="Cancel" Background="Transparent" Foreground="#777" Height="30" BorderThickness="0" Cursor="Hand"/>
 
             </StackPanel>
         </Border>

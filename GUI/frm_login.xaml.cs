@@ -26,7 +26,7 @@ namespace FurnitureManagement
                 bool admin = (email == "admin@gmail.com" && password == "admin");
 
                 var result = account.Login(email, password);
-                
+
 
 
                 if (admin || result == AccountService.LoginResult.Success)

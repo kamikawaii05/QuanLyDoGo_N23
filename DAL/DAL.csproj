@@ -59,6 +59,8 @@
     <Compile Include="CategoryRepo.cs" />
     <Compile Include="Connection.cs" />
     <Compile Include="CustomerRepo.cs" />
+    <Compile Include="InvoiceDetailRepo.cs" />
+    <Compile Include="InvoiceRepo.cs" />
     <Compile Include="ProductRepo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
@@ -73,6 +75,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="ReportRepo.cs" />
     <Compile Include="RoleRepo.cs" />
     <Compile Include="SaleRepo.cs" />
     <Compile Include="UsersRepo.cs" />

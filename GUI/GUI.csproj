@@ -75,6 +75,12 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="cfrm_InvoiceDetail.xaml.cs">
+      <DependentUpon>cfrm_InvoiceDetail.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="cfrm_Invoices.xaml.cs">
+      <DependentUpon>cfrm_Invoices.xaml</DependentUpon>
+    </Compile>
     <Compile Include="cfrm_Products.xaml.cs">
       <DependentUpon>cfrm_Products.xaml</DependentUpon>
     </Compile>
@@ -161,6 +167,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="cfrm_Homepage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cfrm_InvoiceDetail.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cfrm_Invoices.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

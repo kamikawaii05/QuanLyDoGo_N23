@@ -57,6 +57,7 @@ namespace FurnitureManagement.DAL
             'Active' AS Status 
         FROM Products p
         LEFT JOIN Categories c ON p.CategoryID = c.CategoryID
+          
         ORDER BY p.ID_An DESC";
 
             return data.executeQuery(q);
@@ -65,23 +66,25 @@ namespace FurnitureManagement.DAL
         public DataTable SearchProducts(string keyword)
         {
             string q = @"
-                SELECT 
-                    p.ProductID AS ID, 
-                    p.ProductName, 
-                    c.CategoryName AS Category, 
-                    p.CostPrice, 
-                    p.SalePrice, 
-                    p.StockQty, 
-                    p.ImagePath,
-                    'Active' AS Status
-                FROM Products p
-                LEFT JOIN Categories c ON p.CategoryID = c.CategoryID
-                WHERE p.ProductName LIKE @Keyword OR p.ProductID LIKE @Keyword";
+        SELECT 
+    p.ProductID AS ID,
+    p.ProductName,
+    c.CategoryName AS Category,
+    p.CostPrice,
+    p.SalePrice,
+    p.StockQty,         -- ❗ BỔ SUNG DÒNG NÀY
+    p.ImagePath,
+    'Active' AS Status
+FROM Products p
+LEFT JOIN Categories c ON p.CategoryID = c.CategoryID
+WHERE p.ProductName LIKE @Keyword OR p.ProductID LIKE @Keyword
+
+        ORDER BY p.ID_An DESC";
 
             SqlParameter[] p = { new SqlParameter("@Keyword", "%" + keyword + "%") };
-
             return data.executeQuery(q, p);
         }
+
         public bool update(Products p)
         {
             string q = @"UPDATE Products SET 

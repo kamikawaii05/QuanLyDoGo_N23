@@ -73,6 +73,8 @@
     <Compile Include="AccountService.cs" />
     <Compile Include="CategoryService.cs" />
     <Compile Include="CustomerService.cs" />
+    <Compile Include="InvoiceDetailService.cs" />
+    <Compile Include="InvoiceService.cs" />
     <Compile Include="PasswordHasher.cs" />
     <Compile Include="ProductService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -88,8 +90,10 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="ReportService.cs" />
     <Compile Include="RoleService.cs" />
     <Compile Include="EmailService.cs" />
+    <Compile Include="SaleService.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

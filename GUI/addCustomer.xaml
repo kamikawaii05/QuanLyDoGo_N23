@@ -64,7 +64,7 @@
             <TextBlock Text="Full Name (*)"/>
             <TextBox x:Name="txtName" ToolTip="Nhập tên khách hàng..."/>
 
-            <TextBlock Text="Email"/>
+            <TextBlock Text="Email(*)"/>
             <TextBox x:Name="txtEmail" ToolTip="example@gmail.com"/>
 
             <TextBlock Text="Phone Number (*)"/>

@@ -8,6 +8,8 @@ BEGIN
 END
 GO
 
+    DROP DATABASE FurnitureDB;
+
 
 CREATE DATABASE FurnitureDB;
 GO
@@ -16,6 +18,7 @@ GO
 USE master;
 GO
 
+SELECT name FROM sys.databases WHERE name = 'FurnitureDB';
 
 USE FurnitureDB;
 GO
@@ -33,8 +36,8 @@ GO
 
 INSERT INTO Roles (RoleID, RoleName)
 VALUES
-(1, N'Administrator'),
-(2, N'Sales Staff');
+(1, N'Admin'),
+(2, N'Staff');
 GO
 
 --========================================================
@@ -195,6 +198,8 @@ CREATE TABLE InvoiceDetails (
 );
 GO
 
+
+
 --========================================================
 -- 7. Triggers for Sales
 --========================================================
@@ -290,6 +295,18 @@ GO
 --========================================================
 -- 8. Sample Data
 --========================================================
+
+
+SELECT 
+    t.name AS TableName,
+    c.name AS ConstraintName
+FROM sys.key_constraints c
+JOIN sys.tables t ON c.parent_object_id = t.object_id
+WHERE t.name = 'Users' AND c.type = 'UQ';
+GO
+
+
+
 INSERT INTO Users (FullName, Email, PasswordHash, Phone, RoleID)
 VALUES
 (N'John Nguyen', 'john@gmail.com', HASHBYTES('SHA2_256', N'123Abc'), '0912345678', 2),
@@ -336,11 +353,7 @@ VALUES
 GO
 
 
-INSERT INTO Categories (CategoryName) VALUES (N'Laptop');
-INSERT INTO Categories (CategoryName) VALUES (N'Smartphone');
-INSERT INTO Categories (CategoryName) VALUES (N'Tablet');
-INSERT INTO Categories (CategoryName) VALUES (N'Accessories');
-GO
+
 
 --========================================================
 -- ✅ End of Script
@@ -389,42 +402,192 @@ GO
 
 
 
+
+
+
+USE [FurnitureDB]
+GO
+
+-- 1. Xóa bảng cũ nếu bị lỗi dở dang
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[InvoiceDetails]') AND type in (N'U'))
+BEGIN
+	DROP TABLE [dbo].[InvoiceDetails]
+END
+GO
+
+-- 2. Tạo lại bảng với độ dài khớp với bảng cha (Thường là 50)
+-- LƯU Ý: Hãy thay đổi varchar(50) thành nvarchar(50) hoặc int nếu bảng cha của bạn dùng kiểu đó.
+CREATE TABLE [dbo].[InvoiceDetails](
+	[InvoiceID] [varchar](50) NOT NULL, -- Sửa thành 50 (hoặc khớp với bảng Invoices)
+	[ProductID] [varchar](50) NOT NULL, -- Sửa thành 50 (hoặc khớp với bảng Products)
+	[Quantity] [int] NOT NULL,
+	[UnitPrice] [bigint] NOT NULL,
+	
+	CONSTRAINT [PK_InvoiceDetails] PRIMARY KEY CLUSTERED 
+	(
+		[InvoiceID] ASC,
+		[ProductID] ASC
+	)
+)
+GO
+
+-- 3. Tạo khóa ngoại (Giờ sẽ không còn lỗi nếu độ dài khớp nhau)
+ALTER TABLE [dbo].[InvoiceDetails]  WITH CHECK ADD  CONSTRAINT [FK_InvoiceDetails_Invoices] FOREIGN KEY([InvoiceID])
+REFERENCES [dbo].[Invoices] ([InvoiceID])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [dbo].[InvoiceDetails] CHECK CONSTRAINT [FK_InvoiceDetails_Invoices]
+GO
+
+ALTER TABLE [dbo].[InvoiceDetails]  WITH CHECK ADD  CONSTRAINT [FK_InvoiceDetails_Products] FOREIGN KEY([ProductID])
+REFERENCES [dbo].[Products] ([ProductID]) -- Lưu ý: Nếu bảng Product của bạn cột ID tên là 'ID' thì sửa chỗ này thành ([ID])
+GO
+
+
+
 USE FurnitureDB;
 GO
 
-DECLARE @ConstraintName NVARCHAR(255);
-
--- 1. Tìm tên ràng buộc Unique của cột Phone trong bảng Users
-SELECT @ConstraintName = K.TABLE_NAME + '_' + K.COLUMN_NAME 
-FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS AS C
-JOIN INFORMATION_SCHEMA.KEY_COLUMN_USAGE AS K
-ON C.TABLE_NAME = K.TABLE_NAME
-AND C.CONSTRAINT_CATALOG = K.CONSTRAINT_CATALOG
-AND C.CONSTRAINT_SCHEMA = K.CONSTRAINT_SCHEMA
-AND C.CONSTRAINT_NAME = K.CONSTRAINT_NAME
-WHERE C.CONSTRAINT_TYPE = 'UNIQUE'
-AND K.TABLE_NAME = 'Users'
-AND K.COLUMN_NAME = 'Phone';
-
--- Nếu không tìm thấy bằng cách trên (do tên ngẫu nhiên), dùng cách query sys.indexes
-SELECT TOP 1 @ConstraintName = i.name
-FROM sys.indexes i
-JOIN sys.index_columns ic ON i.object_id = ic.object_id AND i.index_id = ic.index_id
-JOIN sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id
-WHERE i.is_unique_constraint = 1
-AND OBJECT_NAME(i.object_id) = 'Users'
-AND c.name = 'Phone';
-
--- 2. Thực hiện xóa nếu tìm thấy
-IF @ConstraintName IS NOT NULL
+--========================================================
+-- 1. Tạo bảng Sales (Đơn hàng bán)
+--========================================================
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Sales]') AND type in (N'U'))
 BEGIN
-    DECLARE @SQL NVARCHAR(MAX);
-    SET @SQL = 'ALTER TABLE Users DROP CONSTRAINT ' + @ConstraintName;
-    EXEC(@SQL);
-    PRINT N'Đã xóa thành công ràng buộc: ' + @ConstraintName;
+    CREATE TABLE Sales (
+        ID_An INT IDENTITY(1,1) NOT NULL,
+        
+        -- Mã đơn hàng tự sinh (VD: SL000001)
+        SaleID AS ('SL' + RIGHT('000000' + CAST(ID_An AS VARCHAR(6)), 6)) PERSISTED PRIMARY KEY,
+        
+        CustomerID VARCHAR(8) NOT NULL FOREIGN KEY REFERENCES Customers(CustomerID),
+        EmployeeID VARCHAR(8) NOT NULL FOREIGN KEY REFERENCES Users(UserID),
+        
+        SaleDate DATETIME DEFAULT GETDATE(),
+        Status NVARCHAR(30) NOT NULL DEFAULT N'Pending', -- Pending, Completed, Cancelled
+        
+        TotalAmount BIGINT DEFAULT 0 CHECK (TotalAmount >= 0),
+        Note NVARCHAR(500) NULL
+    );
 END
-ELSE
+GO
+
+--========================================================
+-- 2. Tạo bảng SaleDetails (Chi tiết đơn hàng bán)
+--========================================================
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[SaleDetails]') AND type in (N'U'))
 BEGIN
-    PRINT N'Không tìm thấy ràng buộc Unique nào trên cột Phone (hoặc đã xóa rồi).';
+    CREATE TABLE SaleDetails (
+        SaleID VARCHAR(8) NOT NULL,
+        ProductID VARCHAR(8) NOT NULL,
+        
+        Quantity INT NOT NULL CHECK (Quantity > 0),
+        UnitPrice BIGINT NOT NULL CHECK (UnitPrice >= 0),
+        
+        -- Thành tiền tự tính
+        LineTotal AS (Quantity * UnitPrice) PERSISTED,
+        
+        CONSTRAINT PK_SaleDetails PRIMARY KEY (SaleID, ProductID),
+        
+        -- Khóa ngoại liên kết với bảng Sales
+        CONSTRAINT FK_SaleDetails_Sales FOREIGN KEY (SaleID) 
+            REFERENCES Sales(SaleID) ON DELETE CASCADE,
+            
+        -- Khóa ngoại liên kết với bảng Products
+        CONSTRAINT FK_SaleDetails_Product FOREIGN KEY (ProductID) 
+            REFERENCES Products(ProductID)
+    );
 END
+GO
+
+--========================================================
+-- 3. Trigger cập nhật tồn kho khi bán hàng (Áp dụng cho bảng Sales)
+--========================================================
+CREATE OR ALTER TRIGGER TR_DecreaseStock_OnSaleOrder
+ON SaleDetails
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Kiểm tra trạng thái đơn hàng (Tuỳ chọn: Nếu chỉ trừ kho khi đơn hàng đã xác nhận)
+    -- Ở đây mặc định trừ kho ngay khi thêm chi tiết
+
+    -- Tính toán số lượng thay đổi
+    SELECT i.ProductID,
+           SUM(i.Quantity - ISNULL(d.Quantity, 0)) AS DiffQty
+    INTO #TempChanges
+    FROM inserted i
+    LEFT JOIN deleted d ON i.SaleID = d.SaleID AND i.ProductID = d.ProductID
+    GROUP BY i.ProductID;
+
+    -- Kiểm tra tồn kho có đủ không
+    IF EXISTS (
+        SELECT 1
+        FROM Products p
+        JOIN #TempChanges t ON p.ProductID = t.ProductID
+        WHERE p.StockQty < t.DiffQty AND t.DiffQty > 0
+    )
+    BEGIN
+        RAISERROR(N'Không đủ hàng trong kho để thực hiện giao dịch này.', 16, 1);
+        ROLLBACK TRANSACTION;
+        DROP TABLE #TempChanges;
+        RETURN;
+    END
+
+    -- Cập nhật trừ kho
+    UPDATE Products
+    SET StockQty = StockQty - t.DiffQty
+    FROM Products p
+    JOIN #TempChanges t ON p.ProductID = t.ProductID;
+
+    DROP TABLE #TempChanges;
+END;
+GO
+
+--========================================================
+-- 4. Trigger hoàn trả tồn kho khi xóa đơn hàng/chi tiết
+--========================================================
+CREATE OR ALTER TRIGGER TR_RestoreStock_OnDeleteSale
+ON SaleDetails
+FOR DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE Products
+    SET StockQty = p.StockQty + d.Quantity
+    FROM Products p
+    JOIN deleted d ON p.ProductID = d.ProductID;
+END;
+GO
+
+--========================================================
+-- 5. Trigger tự động tính tổng tiền cho bảng Sales
+--========================================================
+CREATE OR ALTER TRIGGER TR_UpdateSaleTotals
+ON SaleDetails
+AFTER INSERT, UPDATE, DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    -- Cập nhật TotalAmount trong bảng Sales
+    UPDATE Sales
+    SET TotalAmount = ISNULL((
+        SELECT SUM(LineTotal)
+        FROM SaleDetails
+        WHERE SaleDetails.SaleID = Sales.SaleID
+    ), 0)
+    WHERE SaleID IN (SELECT SaleID FROM inserted UNION SELECT SaleID FROM deleted);
+END;
+GO
+
+
+-- Thêm cột SaleID vào bảng Invoices để liên kết
+ALTER TABLE Invoices
+ADD SaleID VARCHAR(8) NULL; -- Có thể NULL nếu là hóa đơn lẻ không qua đơn hàng
+GO
+
+ALTER TABLE Invoices
+ADD CONSTRAINT FK_Invoices_Sales FOREIGN KEY (SaleID) REFERENCES Sales(SaleID);
 GO

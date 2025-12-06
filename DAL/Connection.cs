@@ -7,13 +7,32 @@ namespace furnitureManagement
 {
     public class Connection
     {
+        // Biến private dùng nội bộ trong class này
         private string connectionString;
+
+        // --- SỬA TẠI ĐÂY: Thêm Property public để SaleRepo truy cập được ---
+        public string strCon
+        {
+            get { return connectionString; }
+        }
+
         private static Connection instance;
 
         private Connection()
         {
-            connectionString = ConfigurationManager.ConnectionStrings["furnitureManagement"].ConnectionString;
+            // Lấy chuỗi kết nối từ file App.config
+            // Đảm bảo bạn đã add Reference 'System.Configuration' và có file App.config
+            if (ConfigurationManager.ConnectionStrings["furnitureManagement"] != null)
+            {
+                connectionString = ConfigurationManager.ConnectionStrings["furnitureManagement"].ConnectionString;
+            }
+            else
+            {
+                // Fallback nếu không tìm thấy trong config (Code cứng để test)
+                connectionString = @"Data Source=YOUR_SERVER_NAME;Initial Catalog=FurnitureDB;Integrated Security=True";
+            }
         }
+
         public static Connection Instance
         {
             get
@@ -29,6 +48,7 @@ namespace furnitureManagement
                 instance = value;
             }
         }
+
         public DataTable executeQuery(string q, SqlParameter[] parameters = null)
         {
             DataTable data = new DataTable();
@@ -108,11 +128,19 @@ namespace furnitureManagement
 
         public bool testConnection(string q)
         {
-            if (executeNonQuery(q) > 0)
+            try
             {
-                return true;
+                // Sửa logic test connection một chút cho an toàn
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    return true;
+                }
             }
-            return false;
+            catch
+            {
+                return false;
+            }
         }
     }
 }

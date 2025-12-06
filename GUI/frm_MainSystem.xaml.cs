@@ -15,7 +15,6 @@ namespace FurnitureManagement
             InitializeComponent();
             _account = new AccountService();
             _navigationManager = new NavigationManager(MainContentArea, PageTitle, name); 
-            _navigationManager.NavigateTo<cfrm_Homepage>("Homepage");
             string username = _account.createUsernameByEmail(email);
             _navigationManager.setUsername(username);
             if (email == "admin@gmail.com")
@@ -30,6 +29,7 @@ namespace FurnitureManagement
             {
                 u = _account.getUserByEmail(email);
             }
+            OpenHomepage();
             ApplyAuthorization();
 
         }
@@ -42,6 +42,22 @@ namespace FurnitureManagement
                 user.Visibility = Visibility.Collapsed;   
                 report.Visibility = Visibility.Collapsed; 
             }
+        }
+        public void OpenHomepage()
+        {
+            int roleId = (u != null) ? u.RoleID : 0;
+            MainContentArea.Children.Clear();
+            MainContentArea.Children.Add(new cfrm_Homepage(roleId));
+            PageTitle.Text = "Dashboard";
+        }
+        public void OpenProductsPage()
+        {
+            int roleId = (u != null) ? u.RoleID : 0;
+            var productScreen = new cfrm_Products(roleId);
+
+            MainContentArea.Children.Clear();
+            MainContentArea.Children.Add(productScreen);
+            PageTitle.Text = "Products";
         }
 
         private void HamburgerButton_Click(object sender, RoutedEventArgs e)
@@ -56,9 +72,13 @@ namespace FurnitureManagement
             }
         }
 
+
         private void DashboardButton_Click(object sender, RoutedEventArgs e)
         {
-            _navigationManager.NavigateTo<cfrm_Homepage>("Homepage");
+            int roleId = (u != null) ? u.RoleID : 0;
+            MainContentArea.Children.Clear();
+            MainContentArea.Children.Add(new cfrm_Homepage(roleId));
+            PageTitle.Text = "Dashboard";
         }
 
         private void NewSaleButton_Click(object sender, RoutedEventArgs e)
@@ -68,15 +88,12 @@ namespace FurnitureManagement
 
         private void InvoicesButton_Click(object sender, RoutedEventArgs e)
         {
-            // _navigationManager.NavigateTo<cfrm_Invoices>("Invoices");
+            _navigationManager.NavigateTo<cfrm_Invoices>("Invoices");
         }
 
         private void ProductsButton_Click(object sender, RoutedEventArgs e)
         {
-            var productScreen = new cfrm_Products(u.RoleID);
-            MainContentArea.Children.Clear();
-            MainContentArea.Children.Add(productScreen);
-            PageTitle.Text = "Products";
+            OpenProductsPage();
         }
 
         private void CustomersButton_Click(object sender, RoutedEventArgs e)
@@ -96,7 +113,9 @@ namespace FurnitureManagement
         }
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
-            Application.Current.Shutdown();
+            frm_login loginWindow = new frm_login();
+            loginWindow.Show();
+            this.Close();
         }
         private void profileButton_Click(object sender, RoutedEventArgs e)
         {
